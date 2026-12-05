@@ -11,7 +11,12 @@ DeviceControlDoctor, Earnest, Glims, Murten Utilities and Toolchord. Rigi is
 excluded as a reusable UI framework. A full audit on 2026-11-21 covered all 92
 public repositories and added Pageworn and Scadretto; Keycap, Livery and Updraft
 are excluded as shared libraries used by the L-K-M apps.
-The catalogue has 85 distinct apps: 80 from those repositories and the
+The 2026-12-05 audit covers 102 public repositories and adds eight implemented
+apps and the planned Android camera Shutterweave. Graphire Tablet and Megacars
+are functional forks with their upstream provenance credited. WerkhofUI is a
+component library and is excluded. The Hauntware suite also gained
+Klabautermann, bringing it to four apps.
+The catalogue has 95 distinct apps: 90 from those repositories and the
 Bookfeed.io, Dwindle, Leaflit, Mirio and QRat standalone entries.
 
 [`public-repositories.json`](public-repositories.json) records every repository's
@@ -39,24 +44,23 @@ of those publication choices.
 
 Descriptions, platforms and media come from public READMEs and build metadata.
 Download links are supplied only for repositories with a verified public release.
-Several READMEs advertise a latest-release link even though no release exists;
-those entries, including Toolchord, have source links instead. Earnest's v0.1.0
-release has no downloadable assets, so its entry links to source and setup docs.
-Charms, DeviceControlDoctor and Murten Utilities have verified public Mac downloads.
-Glims is explicitly unreleased; its screenshot shows only Preferences with factory
-defaults, not a verified image-editing session. Pageworn and Scadretto have no
-public GitHub release, so their entries link to source and documentation; Pageworn's
-screenshot is its own M1 milestone evidence from an emulator with debug demo data,
-and Scadretto's shows the plan's mounting-plate fixture rendered with upstream
-OpenSCAD, not the planned editor.
+Some READMEs advertise a download before one is published. LogBop, Pageworn,
+Scadretto and Glims currently link to source and documentation. Earnest's
+v0.1.0 release has no downloadable assets. Charms, DeviceControlDoctor, Foldover,
+Murten Utilities, Spotlight Be Gone, Toolchord and Uninstall have public Mac
+downloads. Pageworn requires Android 12 or later. Scadretto now has a native
+editor with a live model preview and a bundled mounting-plate example.
+
+The directory hides experimental apps by default. Its Maturity filter can show
+all stages or experimental apps specifically. Direct app links remain available.
 
 The account audit also verified [Starling 3.1.3](https://github.com/L-K-M/FunKey-OS-Starling/releases/tag/Starling-3.1.3)
 through the GitHub Releases API. The standalone Séance 0.9.2 and
 Poltergeist 1.0.1 releases are superseded by
-[Hauntware v1.9.0](https://github.com/L-K-M/Hauntware/releases/tag/v1.9.0), the
-suite release that ships the seance-*, poltergeist-* and planchette-* download
-assets. Séance's iOS target is represented by an unsigned IPA, not an App Store
-release. Browser targets for Hoarder's Pipette are documented in its
+[Hauntware suite releases](https://github.com/L-K-M/Hauntware/releases).
+Version 1.9.5 includes Planchette for Android, Poltergeist for iOS, and
+Klabautermann preview builds. The iOS targets are unsigned IPAs. Browser targets
+for Hoarder's Pipette are documented in its
 [Chrome and Firefox installation guide](https://dansnow.github.io/hoarder-pipette/guides/installation/).
 
 Maturity estimates are editable judgements, not hands-on certification. Source-only
@@ -65,9 +69,9 @@ status is considered alongside implemented workflows and documented limitations.
 
 ## Hauntware
 
-`catalogue/hauntware.json` is one manifest containing Séance, Poltergeist and
-Planchette under the shared Hauntware repository. Search for **Hauntware** to
-find all three. Source, documentation and download links use the merged
+`catalogue/hauntware.json` is one manifest containing Séance, Poltergeist,
+Planchette and Klabautermann under the shared Hauntware repository. Search for **Hauntware** to
+find all four. Source, documentation and download links use the merged
 repository, with downloads pointing at its suite releases.
 
 [`examples/hauntware.json`](../examples/hauntware.json) is ready to copy to the
@@ -76,6 +80,7 @@ Hauntware repo root as `app-directory.json`. It uses the verified merged layout:
 - `seance/app/seance_app`
 - `poltergeist/app/poltergeist_app`
 - `planchette/app/planchette_app`
+- `klabautermann/app/klabautermann_app`
 
 The repo-local manifest then overrides the central entries by their existing
 ids, uses app-specific source URLs in the shared repo, and infers each app's platforms from its

@@ -18,23 +18,34 @@
       "id": "poltergeist", "name": "Poltergeist",
       "status": "visible",
       "maturity": "usable",
-      "maturityNote": "Estimated: SFTP transfer, sync and editing are implemented; documented Android and extra-window limitations prevent a polished rating.",
+      "maturityNote": "Estimated: SFTP transfer, sync and editing are implemented; desktop and Android releases and an unsigned iOS build are available.",
       "summary": "Browse and transfer files with a two-pane SFTP client.",
       "description": "Hauntware's file-transfer client, with local and remote panes, queued transfers, bookmarks, synchronization and the shared Planchette editor. Install details and platform limitations are documented in the monorepo.",
-      "category": "Networking", "platforms": ["macos", "windows", "linux", "android"], "tags": ["Hauntware", "SFTP", "files", "sync"],
-      "screenshots": [{ "src": "assets/poltergeist.png", "alt": "Poltergeist with a local folder and an SFTP server side by side and a file inspector" }],
+      "category": "Networking", "platforms": ["macos", "windows", "linux", "android", "ios"], "tags": ["Hauntware", "SFTP", "files", "sync"],
+      "screenshots": [{ "src": "assets/poltergeist.png", "alt": "Poltergeist comparing two sample versions of notes.txt side by side" }],
       "links": { "source": "https://github.com/L-K-M/Hauntware/tree/main/poltergeist", "download": "https://github.com/L-K-M/Hauntware/releases/latest", "docs": "https://github.com/L-K-M/Hauntware/blob/main/poltergeist/docs/INSTALL.md" }
     },
     {
       "id": "planchette", "name": "Planchette",
       "status": "visible",
       "maturity": "usable",
-      "maturityNote": "Estimated: core editing and guarded saves are implemented; distribution, large-file handling and editor scope remain limited.",
-      "summary": "Edit local text, configuration files and scripts with a focused desktop editor.",
+      "maturityNote": "Estimated: core editing and guarded saves are implemented; desktop and Android builds ship with the suite; editor scope and large-file handling remain limited.",
+      "summary": "Edit local text, configuration files and scripts with a focused editor.",
       "description": "Hauntware's standalone text editor, with document tabs, find and replace, syntax highlighting, line numbers and guarded saves. Its shared editor foundation is used by Séance and Poltergeist.",
-      "category": "Developer tools", "platforms": ["macos", "windows", "linux"], "tags": ["Hauntware", "text editor", "UTF-8"],
+      "category": "Developer tools", "platforms": ["macos", "windows", "linux", "android"], "tags": ["Hauntware", "text editor", "UTF-8"],
       "screenshots": [{ "src": "assets/planchette.png", "alt": "Planchette editing a Compose YAML file with syntax highlighting" }],
       "links": { "source": "https://github.com/L-K-M/Hauntware/tree/main/planchette", "download": "https://github.com/L-K-M/Hauntware/releases/latest", "docs": "https://github.com/L-K-M/Hauntware/blob/main/planchette/README.md" }
+    },
+    {
+      "id": "klabautermann", "name": "Klabautermann",
+      "status": "visible",
+      "maturity": "experimental",
+      "maturityNote": "The Hauntware project publishes preview builds while v1 verification is in progress.",
+      "summary": "Monitor servers and manage Docker over SSH.",
+      "description": "Inspect host metrics, services, logs and containers from one console. Preview and confirm changes before they run, and share server profiles with Séance and Poltergeist through the suite's optional sync server. The iOS preview is an unsigned build.",
+      "category": "Networking", "platforms": ["macos", "windows", "linux", "android", "ios"], "tags": ["Hauntware", "Docker", "SSH", "server management"],
+      "screenshots": [{ "src": "assets/klabautermann.png", "alt": "Klabautermann listing sample Docker containers by stack with health and resource columns", "caption": "Docker container panel with test data." }],
+      "links": { "source": "https://github.com/L-K-M/Hauntware/tree/main/klabautermann", "download": "https://github.com/L-K-M/Hauntware/releases/latest", "docs": "https://github.com/L-K-M/Hauntware/blob/main/klabautermann/docs/INSTALL.md" }
     }
   ]
 }

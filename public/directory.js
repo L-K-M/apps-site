@@ -19,10 +19,12 @@
     let count = 0;
 
     for (const { row, search } of indexedRows) {
+      const maturityMatches = values.maturity === 'all'
+        || (values.maturity ? row.dataset.maturity === values.maturity : row.dataset.maturity !== 'experimental');
       const visible = words.every((word) => search.includes(word))
         && (!values.category || row.dataset.category === values.category)
         && (!values.platform || row.dataset.platforms.split(' ').includes(values.platform))
-        && (!values.maturity || row.dataset.maturity === values.maturity);
+        && maturityMatches;
       row.hidden = !visible;
       if (visible) count += 1;
     }

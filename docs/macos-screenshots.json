@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-11-21",
-  "scope": "Every screenshot referenced by a published central-catalogue app with the macos platform, plus provenance-only records for captures outside that scope (for example the Android-only Pageworn). Hidden entries are excluded. Some cross-platform apps show their existing Linux or Android interface, as documented in captions or provenance.",
+  "reviewed": "2026-12-05",
+  "scope": "Every screenshot referenced by a published central-catalogue app with the macos platform, plus selected provenance-only records for other media. Hidden entries are excluded. Some cross-platform apps show their existing Linux or Android interface, as documented in captions or provenance.",
   "reviewMethod": "Review visible pixels and source fixture/capture evidence. New captures use invented data or empty isolated defaults; retained game, generated-artwork and public-demo images are identified separately. Public-demo provenance is described without claiming a reproduced synthetic fixture. SHA-256 binds the review to these exact image bytes; it is not an automated personal-data detector.",
   "screenshots": {
     "assets/charms.png": {
-      "sha256": "d811997988f8515cef2baf4c3d86cdfd14497b7e1beeb8783564b673d1f04bf8",
-      "source": "Charms@5f0cefd5e507f885411bd97ecbf73f18e7e6c270 docs/screenshots/picker-arrows.png; provenance in docs/screenshots/README.md identifies the v0.1.0 build at bdb0a4e8cae8051e23219dc15397a53628e0ff7f.",
-      "syntheticData": "Reviewed unchanged upstream crop: the arrow query, Unicode results and generic staged TextEdit text. Upstream documents CHARMS_HOME isolation for settings, favourites and recents. No accounts, real documents or desktop details are visible; capture not rerun here.",
+      "sha256": "3f5fe5826b3ef5b8cc40f68e5995e4be4ddccd6a4d8624ee88a5ad6d26f24d08",
+      "source": "Charms@c4ac065d27311f224d4bef89273051d3ac95906d docs/design/impression-arrows.png; README and docs/design/impression.md document the demonstration specimen.",
+      "syntheticData": "Arrow query, U+2192 proof and generic Aa/Bb specimen in the Impression picker. No writing from an open document, GIF library, accounts or desktop details are visible.",
       "kind": "verified-upstream-fixture"
     },
     "assets/device-control-doctor.png": {
@@ -23,21 +23,21 @@
       "kind": "synthetic-capture"
     },
     "assets/earnest.png": {
-      "sha256": "0e24f5224a6f5fc32d3dc79090a6073e1f6e9c5242ed058b4871895f842c8a24",
-      "source": "Earnest@d0ccb25d482777db395dc903306deb19180fee45 web/src/App.tsx, FrontPage.tsx and Sidebar.tsx, built unchanged with pinned pnpm dependencies; scripts/screenshots/capture-earnest.py and capture-earnest.mjs",
-      "syntheticData": "Actual web client in a fresh headless Chromium context with three example.test feeds, five invented articles, a sample label and fixed UTC clock. Every API request is intercepted and fulfilled with in-memory fixtures; writes and external origins fail the capture. Static assets come only from the pinned client's dist directory. Service workers are blocked; no backend, database, server, real credential, user store or live feed is used.",
+      "sha256": "f5e57368af6811800583aeab5840edaa4dcb0f658d25cca79982d44c86126854",
+      "source": "Earnest@2e85cac824b55cf653edbef09c3ab5b4b612166b web client and scripts/screenshots/capture-earnest.mjs",
+      "syntheticData": "Actual current Earnest web client, built with the pinned pnpm lockfile. Fresh headless Chromium context with sample feeds and five invented articles, a fixed clock, blocked service workers and API routes answered from in-memory fixtures. No backend, live account or external requests.",
       "kind": "synthetic-capture"
     },
     "assets/glims.png": {
-      "sha256": "e27a5a482c725448800108dddd35ee9d38701e668b54de7b7f7c865e91277bff",
-      "source": "Glims@ab117c7039608647b7952ebf0a9c46e1edf58583 Sources/GlimsKit/Preferences/{EditorPreferences,PreferencesWindowController}.swift; Rigi@aec92e16ec818759a220f33096ebbc43ce41179a; scripts/screenshots/capture-glims.py",
-      "syntheticData": "Actual Preferences panel rendered offscreen with factory defaults in a fresh UUID-named UserDefaults suite, removed after capture. Only appearance, surround, zoom and recovery settings are shown. No engine, app delegate, recovery service, documents, desktop or live user stores are loaded. Caption identifies Preferences rather than an editing session.",
+      "sha256": "15860785386fd6775b8dde08bfbd444e7d5d6e390a1ef8ff177b7162a40345e2",
+      "source": "Glims@c825bb26666b981ee122645359b5061b38a1d4ca AppController and document window; GIMP 3.2.8 adapter. The editor was built from the pinned source with a capture-only startup hook.",
+      "syntheticData": "The editor opened an original synthetic Evening Lake PNG. The fixture starts with its own engine directories, skips startup recovery and captures only the fixture document window through ScreenCaptureKit’s current-process API. No desktop, user documents or palettes from another instance are visible.",
       "kind": "synthetic-capture"
     },
     "assets/toolchord.png": {
-      "sha256": "fe713b166fd302ad3b0bcd69bcc6da2d49235d2e81f8985f7a24dbdf4f03e514",
-      "source": "Toolchord@c5c10e62d94a4fa03178dc91d681361bbb82bdfd docs/images/search-json.png; source evidence in Sources/ToolchordMac/Snapshots/SnapshotRenderer.swift search-json scenario.",
-      "syntheticData": "Reviewed unchanged upstream snapshot: invented JSON requestId req_81f2, status 200, cache HIT and numeric items. Exact payload matches the source scenario, which uses MemoryClipboard, MemoryPreferences and a fixed clock. The snapshot renderer documents its opaque stand-in background for offscreen window materials. Capture not rerun here.",
+      "sha256": "df58272dfc175fdb39f67eb0ca4b816708471647ccb6ee3a4d7ee647a29a9458",
+      "source": "Toolchord@da1bdebe9a59f2785b4f7d8dae66e69aa6f83350 docs/images/theme-synthwave.png",
+      "syntheticData": "Current upstream Synthwave snapshot with the documented sample JSON payload, including req_81f2, status 200 and numeric items. No live clipboard input or personal data.",
       "kind": "verified-upstream-fixture"
     },
     "assets/alan.png": {
@@ -101,9 +101,9 @@
       "kind": "simulation-state"
     },
     "assets/foldover.png": {
-      "sha256": "636304dc8893d215e5f2bc97d4ad8e7f287083b98a239b359ad94a35f2135f88",
-      "source": "Foldover@8c6885fc418fc22bd173dc1a4f22625216b57146; official UI-tour artifact 12812115059, light-04-preview.png; scripts/screenshots/crop-foldover.mjs",
-      "syntheticData": "Built-in Stores/Fixtures.swift UI-tour sample folder pairs, invented changes, conflicts, runs and archives. The app window is cropped from the runner image (x12,y48,width1000,height640); runner desktop, menu bar and Dock are excluded. No app pixels are redacted or altered.",
+      "sha256": "832618c4c83e630ec2e56497194f74a338a17ddd4d66179959c078c61a0e8ebd",
+      "source": "Foldover@9ab8f51dbeb074900aa541a8889cc8773dd68195 docs/screenshots/preview-light.png",
+      "syntheticData": "Official app-window crop from the synthetic UI tour. Photos pair, sample files, conflict and comparison controls. No real sync pair or desktop data.",
       "kind": "verified-upstream-fixture"
     },
     "assets/gans.png": {
@@ -173,10 +173,10 @@
       "kind": "public-demo"
     },
     "assets/neutrodyne.png": {
-      "sha256": "12a5d9bf5a73b2f78be3de16030c2a51aa48792c736efe75cb146c74a695d401",
-      "source": "Neutrodyne@babd24b; desktop source app captured under Xvfb on Linux, 2026-10-27",
-      "syntheticData": "Six invented podcasts served locally and subscribed through OPML; sample Tech, News and Fiction groups, feed entries and listening states.",
-      "kind": "documented-fixture"
+      "sha256": "e86966b75e2347acbb4336e651fa9cea3c2d2905b22f84ff7cdbf74c54fb5913",
+      "source": "Neutrodyne@b6ea6d3116c6a7ed34afc97b2c2f5775c4eaa8d0 feature/feeds/screenshots/desktop/m10-screen-0-light.png.",
+      "syntheticData": "Upstream desktop UI test image. Generic Episode 1 through Episode 8 rows and placeholder art. No live subscriptions, account, paths or real episode information are shown.",
+      "kind": "verified-upstream-fixture"
     },
     "assets/obtainintosh.png": {
       "sha256": "82477f8c2eed2a13f72abb2f5aa676cb4e33ca27e21b18b0a640cf717bd7042c",
@@ -203,10 +203,10 @@
       "kind": "documented-fixture"
     },
     "assets/poltergeist.png": {
-      "sha256": "51f51c28f2e933ae32db48eaf2195fba2d10bbb78ee9faf5ec42b1dbc7d24876",
-      "source": "Hauntware@814e102; Flutter app-root widget capture on Linux, 2026-10-27",
-      "syntheticData": "Fake remote filesystem and sample local/remote entries; no actual server, host credentials or personal folders.",
-      "kind": "documented-fixture"
+      "sha256": "026d951384d43b0231d38671ce3b21ba7ed1d59ad4385693991b9d6519322de7",
+      "source": "Hauntware@a29e26bc19fe28169007ae9c4d4728b30477d03b poltergeist/tasks/compare-diff-view/screenshots/compare-diff-side-by-side.png",
+      "syntheticData": "Upstream test capture comparing two invented notes.txt files. Temporary fixture paths and short test text are visible. No real host, credentials or personal documents.",
+      "kind": "verified-upstream-fixture"
     },
     "assets/relaybar-scion.png": {
       "sha256": "9de60f5689036718fa583141a5242109404f444a80fcee6b6803690ba78c3f7d",
@@ -317,16 +317,76 @@
       "kind": "synthetic-capture"
     },
     "assets/pageworn.png": {
-      "sha256": "2ab27c761febe1d5ffff30de6a15f405ebe91b7e149f03278f1bdd3239fcfce5",
-      "source": "Pageworn@4027f0e1acb9fbc720a3f37fad64004a7bf80d9c docs/evidence/m1-v04-player-night-api37.png, unchanged; documented in docs/milestones/M1.md (V04 check).",
-      "syntheticData": "Reviewed unchanged upstream emulator capture: the debug build's DemoActivity seeds a demo profile, so the player shows the invented Boundary Book by Fixture Author in Chapter Three at 1.5x. No server, account, credential, real library or device data is involved; the release build contains no demo data. Pageworn is Android-only, so this record documents provenance rather than a Mac capture.",
+      "sha256": "aa86b48c7fef874b3416b96b5c466c84f516625cd65642868bcf077dae6d2324",
+      "source": "Pageworn@67e696195e18884688ddcdeb0ac2e0caefb8beb8 docs/evidence/design-player-115-api37.png.",
+      "syntheticData": "Upstream emulator evidence showing the invented Lighthouse Keeper’s Almanac of Small Weathers from the project’s demo art and library. No account, service endpoint or credential is visible.",
       "kind": "verified-upstream-fixture"
     },
     "assets/scadretto.png": {
-      "sha256": "8d6594a417f732962dbfc61d1fdf08810efd03cfa12bf5502cbced65a94140e3",
-      "source": "Scadretto@a08bb274759a1cc10b67545b339fae231b5134ea Tests/Fixtures/mounting-plate.scad, rendered unchanged with upstream OpenSCAD 2026.11-RC0 (official macOS universal binary) headless: --imgsize=1400,560 --camera=0,0,0,58,0,32,300 --autocenter --viewall --colorscheme=Tomorrow.",
-      "syntheticData": "Generated artwork, not an app capture: the plan's canonical acceptance fixture (a 120x40x6 plate with four through-holes) evaluated by the upstream engine, matching the plan's documented preflight geometry (bore centers 15, 35, 55, 75). No Scadretto application exists yet, so no app UI is shown; the caption says so. OpenSCAD itself is not distributed; its rendered output is not GPL-covered.",
-      "kind": "generated-artwork"
+      "sha256": "6cff77e4316f00b918f925606727d30525c860cd37be5bc2e10d03c20202004c",
+      "source": "Scadretto@162d87cf9ede8f105c8092c2991c14042f2779c0 native editor with pinned OpenSCAD worker and bundled Tests/Fixtures/mounting-plate.scad.",
+      "syntheticData": "Built the current app with a temporary bundle identity. A capture-only launch hook opened the built-in Mounting Plate example, waited for the worker render and captured only that window using ScreenCaptureKit’s current-process API. No other document, window or desktop is visible.",
+      "kind": "synthetic-capture"
+    },
+    "assets/pageworn-library.png": {
+      "sha256": "3d372895a410967208315c5ef099df8aadfb287a208c0bb8be8e6e606d60657c",
+      "source": "Pageworn@67e696195e18884688ddcdeb0ac2e0caefb8beb8 docs/evidence/design-library-115-api37.png.",
+      "syntheticData": "Upstream emulator evidence showing the debug demo books, cover artwork, a sample connection state and mini-player. No service endpoint or account is visible.",
+      "kind": "verified-upstream-fixture"
+    },
+    "assets/logbop.png": {
+      "sha256": "c0505ba38739e9cc4972074aa43344568c6bb2d1cef87efa38e8111011eda14b",
+      "source": "LogBop@25e13fb688c58adacc685dc611242518428e2e0b Sources/LogBop/FileLogView.swift and FileLogSession.swift.",
+      "syntheticData": "Actual log view and file session with a temporary sample.log containing 15 invented archive and renderer messages. App entry point and recent-file discovery never run. Only the synthetic view is captured.",
+      "kind": "synthetic-capture"
+    },
+    "assets/spotlight-be-gone.png": {
+      "sha256": "a9b78126c02ac6f5136f35ff6e87800cce97708d77f1ee4fb83abf6e26a1ce2b",
+      "source": "Spotlight-Be-Gone@ddb0b8ab11614457bda1a7410d6d21407c341dbb Sources/SpotlightBeGone/CPUView.swift and SpotlightCore/CPUSample.swift.",
+      "syntheticData": "Actual CPU activity view rendered from 21 simulated readings at a fixed time and cropped to the view bounds. No process collection, real disk names, system status, privileged operations or desktop pixels.",
+      "kind": "synthetic-capture"
+    },
+    "assets/uninstall.png": {
+      "sha256": "dcc8a0ea1e837fb444f4837563b74e8f6fa7b853d684370914c946ce860b2364",
+      "source": "Uninstall@9a4d855ceb4c3b84ccb9ed852081e0a4b1460719 Uninstall/ContentView.swift, AppModel.swift and AppScanner.swift.",
+      "syntheticData": "Actual app and detail panes with six invented apps, storage totals, and paths under /Users/Example. Scan, launch and research callbacks are disabled or inert. No installed-app list, keychain, file removal or network request is involved.",
+      "kind": "synthetic-capture"
+    },
+    "assets/graphire-tablet.png": {
+      "sha256": "d7aacd06276c31a2bd4fe998e6e7edebefc6fca187d9e9da14647a67d8bd72c1",
+      "source": "graphire-tablet@a55ba0f18ff8b6b95bd23f1ec8436233ef7c2ac9 screenshots/settings.png, as documented in upstream PR portwally/graphire-tablet#1. Identical bytes at fork HEAD.",
+      "syntheticData": "Unchanged Mouse settings window showing pointer tracking, wheel action and lift-off controls. No hardware serial, local account, desktop details or personal data is visible.",
+      "kind": "public-demo"
+    },
+    "assets/megacars.png": {
+      "sha256": "5aa11c819aa26e80ac1cc47d14a3650e7ef9637543c98bc1815fddcf6bb36e89",
+      "source": "megacars@4fbc9a14c5c2e415503eaf8ee405e04e157d6dc1 docs/images/split.png.",
+      "syntheticData": "The upstream gameplay screenshot shows split-screen cars, lap and damage counters, no chats or player account identifiers.",
+      "kind": "public-demo"
+    },
+    "assets/roadstorm.png": {
+      "sha256": "b162979c3c3ebfde7270c55043ccbb98ba2585318f5ae723fcc3ba0e5090ad65",
+      "source": "Roadstorm@52b711ef68cb3151d40b85fb0f5d6b25e0fc1ff4 tools/race_world_lab/render_smoke.gd with Godot 4.7.2.",
+      "syntheticData": "Game viewport of a built-in race with stock cars and computer opponents. No network match, personal player profile, desktop or user data.",
+      "kind": "synthetic-capture"
+    },
+    "assets/rrsr.png": {
+      "sha256": "a5b526883af3b0681f9ac145b1d7b2235bffcc1711a2e07a02346f7d704afac8",
+      "source": "RRSR@3453189780d5e4393a54dc3a0946922c4d5e1c4f tests/shot.tscn with Godot 4.7.2 (red_mesa, 4, 7 seconds).",
+      "syntheticData": "Game viewport from the project’s screenshot harness, with computer-driven cars on Red Mesa. No network match or personal profile.",
+      "kind": "synthetic-capture"
+    },
+    "assets/quadricochet.png": {
+      "sha256": "48093f7ea4df794b0a796a3de4a63404ed8963f049e45afddcbef2ea86c65418",
+      "source": "Quadricochet@b0287640040ac1ddad76e6b5c0862f284930f533 docs/validation/screenshots/android-emulator-practice-2026-12-05.png.",
+      "syntheticData": "Unchanged upstream Android emulator practice-mode capture. The pinball table and counters are visible with no device account, real player names or desktop.",
+      "kind": "verified-upstream-fixture"
+    },
+    "assets/klabautermann.png": {
+      "sha256": "3e0b83f1f4b619e735e6e8efde88ec8f3f3d8646745056a03103c6d9be8c1a88",
+      "source": "Hauntware@a29e26bc19fe28169007ae9c4d4728b30477d03b klabautermann/app/klabautermann_app/test/goldens/containers_panel_desktop_light.png",
+      "syntheticData": "Desktop container panel golden from containers_panel_test.dart with invented Docker stacks, status and metrics. No server session, credentials or local desktop pixels.",
+      "kind": "verified-upstream-fixture"
     }
   }
 }

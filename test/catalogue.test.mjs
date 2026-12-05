@@ -8,9 +8,9 @@ import { fileURLToPath } from 'node:url';
 import { collectApps, loadConfig } from '../src/catalogue.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
-const AUDITED_REPOSITORY_COUNT = 92;
-const CATALOGUE_APP_COUNT = 85;
-const HAUNTWARE_APP_IDS = ['planchette', 'poltergeist', 'seance'];
+const AUDITED_REPOSITORY_COUNT = 102;
+const CATALOGUE_APP_COUNT = 95;
+const HAUNTWARE_APP_IDS = ['klabautermann', 'planchette', 'poltergeist', 'seance'];
 const HAUNTWARE_SOURCE = 'https://github.com/L-K-M/Hauntware';
 const HAUNTWARE_DOWNLOAD = `${HAUNTWARE_SOURCE}/releases/latest`;
 const ARCHIVED_STANDALONE_REPOSITORIES = /github\.com\/L-K-M\/(?:Seance|Poltergeist|Planchette)(?:[/?#]|$)/;
@@ -67,7 +67,7 @@ test('the November additions publish evidenced platforms and verified download l
     ['murten-utilities', 'MurtenUtilities'],
     ['toolchord', 'Toolchord'],
   ];
-  const downloadable = new Set(['charms', 'device-control-doctor', 'murten-utilities']);
+  const downloadable = new Set(['charms', 'device-control-doctor', 'murten-utilities', 'toolchord']);
   for (const [id, repository] of additions) {
     const app = byId.get(id);
     assert.ok(app, `${id}: missing addition`);
@@ -104,7 +104,7 @@ test('the 2026-11-21 additions publish evidenced platforms and source links', as
   }
 });
 
-test('Hauntware is one manifest with three distinct searchable apps', async () => {
+test('Hauntware is one manifest with four distinct searchable apps', async () => {
   const manifest = JSON.parse(await readFile(join(ROOT, 'catalogue/hauntware.json'), 'utf8'));
   assert.equal(manifest.repository, HAUNTWARE_SOURCE);
   assert.deepEqual(manifest.apps.map((app) => app.id).sort(), HAUNTWARE_APP_IDS);

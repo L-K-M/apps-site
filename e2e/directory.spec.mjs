@@ -6,7 +6,7 @@ const PLATFORM_ICON_CONTENT_TYPE = 'image/svg+xml';
 const HTTP_OK = 200;
 const HTTP_NOT_FOUND = 404;
 const WHITE_BACKGROUND = 'rgb(255, 255, 255)';
-const STARTER_APP_COUNT = 85;
+const STARTER_APP_COUNT = 95;
 // 1248 px gives the narrowest four-column cards (260 px); 320 px the narrowest phone.
 const TIGHT_HEADER_VIEWPORTS = [{ width: 1248, height: 1000 }, { width: 320, height: 800 }];
 // Has an icon, which only its detail page shows.
@@ -56,7 +56,6 @@ test('renders all apps, local screenshots, and a responsive directory', async ({
   const sprite = await iconResponse;
   expect(sprite.status()).toBe(HTTP_OK);
   expect(sprite.headers()['content-type']).toBe(PLATFORM_ICON_CONTENT_TYPE);
-  await expectRenderedPlatformIcons(page);
   await expectBundledFonts(page, Object.values(FONTS));
   expect(fontResponses).toHaveLength(Object.keys(FONTS).length);
   for (const response of fontResponses) {
@@ -68,6 +67,13 @@ test('renders all apps, local screenshots, and a responsive directory', async ({
   expect(await page.evaluate(() => getComputedStyle(document.querySelector('.wordmark')).fontFamily)).toContain(FONTS.WORDMARK);
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe(WHITE_BACKGROUND);
   const mirio = page.locator('[data-app]').filter({ has: page.getByRole('heading', { name: 'Mirio', exact: true }) });
+  await expect(mirio).toBeHidden();
+  await expect(page.getByRole('heading', { name: 'Dwindle', exact: true })).toBeVisible();
+  const defaultCount = await page.locator('[data-app]:not([data-maturity=experimental])').count();
+  await expect(page.locator('[data-result-count]')).toHaveText(`${defaultCount} apps`);
+  await page.getByRole('combobox', { name: 'Maturity', exact: true }).selectOption('all');
+  await page.reload();
+  await expectRenderedPlatformIcons(page);
   await expect(mirio.locator('.app-meta').getByRole('img', { name: 'Web', exact: true })).toBeVisible();
   const baegun = page.locator('[data-app]').filter({ has: page.getByRole('heading', { name: 'Baegun', exact: true }) });
   for (const platform of ['Linux', 'macOS', 'Windows']) await expect(baegun.locator('.app-meta').getByRole('img', { name: platform, exact: true })).toBeVisible();
@@ -100,7 +106,7 @@ test('renders all apps, local screenshots, and a responsive directory', async ({
 });
 
 test('keeps card title words intact at tight grid widths', async ({ page }, testInfo) => {
-  await page.goto('./');
+  await page.goto('./?maturity=all');
   await expectBundledFonts(page, Object.values(FONTS));
 
   for (const viewport of TIGHT_HEADER_VIEWPORTS) {
@@ -133,7 +139,7 @@ test('keeps card title words intact at tight grid widths', async ({ page }, test
 
 // Icons took room from card names, splitting words such as BootCaptain.
 test('shows app icons on detail pages only', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./?maturity=all');
   await expect(page.locator('[data-app] .app-icon')).toHaveCount(0);
 
   await page.getByRole('heading', { name: ICON_APP_NAME, exact: true }).getByRole('link').click();
@@ -157,14 +163,16 @@ test('combines search, category, platform and maturity; clears zero results', as
   await page.getByRole('searchbox').fill('nothing-matches-this');
   await expect(page.getByRole('heading', { name: 'No matching apps' })).toBeVisible();
   await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
-  await expect(page.locator('[data-app]:visible')).toHaveCount(STARTER_APP_COUNT);
+  await expect(page.locator('[data-app][data-maturity=experimental]:visible')).toHaveCount(0);
+  await expect(page.locator('[data-app]:visible').first()).toBeVisible();
+  expect(new URL(page.url()).searchParams.has('maturity')).toBe(false);
   await expect(page.getByRole('searchbox')).toBeFocused();
 });
 
-test('finds all three Hauntware apps and browser/watch targets', async ({ page }) => {
-  await page.goto('./?q=Hauntware');
-  await expect(page.locator('[data-app]:visible')).toHaveCount(3);
-  for (const name of ['Séance', 'Poltergeist', 'Planchette']) await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
+test('finds all four Hauntware apps and browser/watch targets', async ({ page }) => {
+  await page.goto('./?q=Hauntware&maturity=all');
+  await expect(page.locator('[data-app]:visible')).toHaveCount(4);
+  for (const name of ['Séance', 'Poltergeist', 'Planchette', 'Klabautermann']) await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
 
   await page.getByRole('heading', { name: 'Poltergeist', exact: true }).getByRole('link').click();
   await expect(page.getByRole('link', { name: 'Source code' })).toHaveAttribute('href', 'https://github.com/L-K-M/Hauntware/tree/main/poltergeist');
@@ -218,7 +226,8 @@ test('detail pages and screenshots work under a subpath', async ({ page }, testI
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: `test-results/detail-${testInfo.project.name}.png` });
   await page.getByRole('link', { name: 'All apps' }).click();
-  await expect(page.locator('[data-app]:visible')).toHaveCount(STARTER_APP_COUNT);
+  await expect(page.locator('[data-app][data-maturity=experimental]:visible')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Dwindle', exact: true })).toBeVisible();
 });
 
 test('HTML remains usable with JavaScript disabled', async ({ browser, baseURL }) => {

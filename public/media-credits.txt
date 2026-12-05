@@ -202,32 +202,85 @@ Source: https://leafl.it/assets/library.jpg
 Permission: Reused in this catalogue at the project owner's request.
 
 ------------------------------------------------------------------------
-November 2026 app screenshots (2026-11-21 additions)
+December 2026 catalogue captures and upstream screenshots
 
-File: catalogue/assets/pageworn.png (unchanged upstream emulator evidence)
-Source: https://github.com/L-K-M/Pageworn/blob/4027f0e1acb9fbc720a3f37fad64004a7bf80d9c/docs/evidence/m1-v04-player-night-api37.png
-License: The Unlicense (the project, including its demo artwork and the
-Spectral typeface it bundles under the SIL OFL 1.1, which the app shows in
-its generated notices).
-The image shows the debug build's seeded demo library on an API 37 emulator;
-no server, account, credential or real library is involved.
+Charms (Impression picker): https://github.com/L-K-M/Charms/blob/c4ac065d27311f224d4bef89273051d3ac95906d/docs/design/impression-arrows.png
+Neutrodyne (Feeds test snapshot): https://github.com/L-K-M/Neutrodyne/blob/b6ea6d3116c6a7ed34afc97b2c2f5775c4eaa8d0/feature/feeds/screenshots/desktop/m10-screen-0-light.png
+Pageworn (emulator player and library): https://github.com/L-K-M/Pageworn/tree/67e696195e18884688ddcdeb0ac2e0caefb8beb8/docs/evidence
+Scadretto (native editor with its mounting-plate fixture): https://github.com/L-K-M/Scadretto/tree/162d87cf9ede8f105c8092c2991c14042f2779c0
+LogBop: https://github.com/L-K-M/LogBop/tree/25e13fb688c58adacc685dc611242518428e2e0b
+Spotlight Be Gone: https://github.com/L-K-M/Spotlight-Be-Gone/tree/ddb0b8ab11614457bda1a7410d6d21407c341dbb
+Uninstall: https://github.com/L-K-M/Uninstall/tree/9a4d855ceb4c3b84ccb9ed852081e0a4b1460719
+RRSR (game viewport, artwork generated with Codex): https://github.com/L-K-M/RRSR/tree/3453189780d5e4393a54dc3a0946922c4d5e1c4f
+These projects use the Unlicense for their own source and content. Pageworn’s
+bundled Spectral typeface is licensed under the SIL Open Font License 1.1.
 
-File: catalogue/assets/scadretto.png (fixture render by upstream OpenSCAD)
-Source: https://github.com/L-K-M/Scadretto/blob/a08bb274759a1cc10b67545b339fae231b5134ea/Tests/Fixtures/mounting-plate.scad
-License: The Unlicense (the fixture). Rendered with upstream OpenSCAD
-2026.11-RC0; OpenSCAD binaries are not distributed by this site and its
-rendered output is not covered by the GPL.
-The image is generated artwork of the plan's canonical fixture, not a capture
-of the planned editor, which does not exist yet.
+Hauntware (Klabautermann container test and Poltergeist file comparison):
+https://github.com/L-K-M/Hauntware/tree/a29e26bc19fe28169007ae9c4d4728b30477d03b
+First-party UI and sample content are under the Unlicense.
+
+Current captures of the Earnest front page, Foldover preview, and Toolchord palette:
+Foldover: https://github.com/L-K-M/Foldover/tree/9ab8f51dbeb074900aa541a8889cc8773dd68195
+Toolchord: https://github.com/L-K-M/Toolchord/tree/da1bdebe9a59f2785b4f7d8dae66e69aa6f83350
+Earnest: https://github.com/L-K-M/Earnest/tree/2e85cac824b55cf653edbef09c3ab5b4b612166b
+First-party UI and sample content are under the Unlicense.
+
+Glims (native document window displaying an original sample image):
+https://github.com/L-K-M/Glims/tree/c825bb26666b981ee122645359b5061b38a1d4ca
+Glims source is GPL-3.0-or-later, with Rigi chrome under the Unlicense.
+No Glims or GIMP source or binaries are distributed with this screenshot.
+
+Roadstorm Racer! (game viewport, original art including AI-assisted content):
+https://github.com/L-K-M/Roadstorm/blob/52b711ef68cb3151d40b85fb0f5d6b25e0fc1ff4/licenses/README.md
+Original art CC0-1.0, source Unlicense. Godot engine is not redistributed.
+
+Quadricochet (Android emulator practice screenshot):
+https://github.com/L-K-M/Quadricochet/blob/b0287640040ac1ddad76e6b5c0862f284930f533/docs/validation/screenshots/android-emulator-practice-2026-12-05.png
+L-K-M source and game data are under the Unlicense. Original project game
+art and runtime dependencies retain their respective upstream terms.
+
+Graphire Tablet (Mouse settings): Walter Tengler and L-K-M contributors.
+https://github.com/L-K-M/graphire-tablet/blob/a55ba0f18ff8b6b95bd23f1ec8436233ef7c2ac9/screenshots/settings.png
+
+Megacars (split-screen gameplay): Fredrik Idréus.
+https://github.com/L-K-M/megacars/blob/4fbc9a14c5c2e415503eaf8ee405e04e157d6dc1/docs/images/split.png
+
+MIT License
+
+Copyright (c) 2026 Fredrik Idréus
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------------------------------------------
+
+Third-party material in this repository is not covered by the licence above
+and keeps its own terms:
+
+- public/music/           Music modules: public domain, CC BY 4.0 or
+                          CC BY-NC-SA 4.0 per file. See public/music/CREDITS.md.
+- public/vendor/libopenmpt/  libopenmpt, BSD licence. See its LICENSE file.
+
+Graphire Tablet uses the same MIT terms with the following copyright:
+Copyright (c) 2026 Walter Tengler
 
 ------------------------------------------------------------------------
 November 2026 app screenshots
-
-Files: catalogue/assets/charms.png (unchanged upstream screenshot)
-       catalogue/assets/toolchord.png (unchanged upstream fixture snapshot)
-Sources: https://github.com/L-K-M/Charms/tree/5f0cefd5e507f885411bd97ecbf73f18e7e6c270/docs/screenshots
-         https://github.com/L-K-M/Toolchord/blob/c5c10e62d94a4fa03178dc91d681361bbb82bdfd/docs/images/search-json.png
-License: The Unlicense (both projects).
 
 Files: catalogue/assets/device-control-doctor.png (offscreen fixture capture)
        catalogue/assets/murten-utilities.png (offscreen fixture capture)
@@ -236,21 +289,6 @@ Sources: https://github.com/L-K-M/DeviceControlDoctor/tree/a188f1ecbbd05e713ab10
 License: The Unlicense (both projects, including Murten's drawn tool artwork).
 Murten's Rigi chrome: https://github.com/L-K-M/Rigi/tree/dcfc91e3b72aee612b2b48aed4a744397b78dc77
 Capture harness: scripts/screenshots/capture-new-mac-utilities.py in apps-site.
-
-File: catalogue/assets/earnest.png (headless web client, synthetic API fixtures)
-Source: https://github.com/L-K-M/Earnest/tree/d0ccb25d482777db395dc903306deb19180fee45/web
-License: The Unlicense (first-party client and brand artwork).
-Capture harnesses: scripts/screenshots/capture-earnest.py and capture-earnest.mjs
-in the apps-site source. No live backend, feed, account or credential is used.
-
-File: catalogue/assets/glims.png (offscreen Preferences capture)
-Source: https://github.com/L-K-M/Glims/tree/ab117c7039608647b7952ebf0a9c46e1edf58583/Sources/GlimsKit/Preferences
-UI source license: GPL-3.0-or-later; see https://github.com/L-K-M/Glims/blob/ab117c7039608647b7952ebf0a9c46e1edf58583/LICENSE
-The image shows native controls and text only, not GIMP artwork or an engine
-session. No Glims or GIMP source code or binaries are distributed by this site.
-Rigi draws the panel chrome and is released under the Unlicense:
-https://github.com/L-K-M/Rigi/tree/aec92e16ec818759a220f33096ebbc43ce41179a
-Capture harness: scripts/screenshots/capture-glims.py in the apps-site source.
 
 The Unlicense
 

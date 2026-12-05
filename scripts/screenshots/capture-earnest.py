@@ -9,7 +9,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-REVISION = 'd0ccb25d482777db395dc903306deb19180fee45'
+REVISION = '2e85cac824b55cf653edbef09c3ab5b4b612166b'
 SITE = Path(__file__).resolve().parents[2]
 
 with tempfile.TemporaryDirectory(prefix='cabinet-earnest-') as directory:
