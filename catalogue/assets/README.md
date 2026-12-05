@@ -73,12 +73,23 @@ exact source revisions, sample content and file hashes. Attribution is in
 | rrsr.png, roadstorm.png | Own game viewports via the public Godot capture harnesses and computer drivers |
 | quadricochet.png, megacars.png, graphire-tablet.png | Upstream practice mode, split-screen play and Mouse settings screenshots |
 
-Shutterweave is a design-only project and has no app UI to capture. The audit
-also compared retained upstream files where available and checked the source
+The audit compared retained upstream files where available and checked the source
 revisions of earlier captures. Older synthetic views with subsequent UI changes,
 including Copywraith, Coreography, GitEnough, Invoque, Jetty, LLimit, Shortking,
 Sweetbriar, TopDrawer and Zap, still carry their original capture revisions.
 Their latest interfaces have not been recaptured.
+
+## Bookfeed.io and Shutterweave
+
+`bookfeed.png` shows the public [Bookfeed.io homepage](https://bookfeed.io/)
+in a fresh browser session at 950 × 430. The capture shows the landing page
+before creating a feed.
+
+`shutterweave.webp` depicts the planned camera app’s long-exposure use case.
+It was created with the built-in ImageGen tool and saved as WebP.
+The entry captions it as a concept illustration.
+
+> Create a wide 3:2 photo-style concept illustration for Shutterweave, a planned Android app for long-exposure photography. A blue-hour stone bridge spans a river. Thin red taillight trails and warm white headlight trails follow the bridge, with soft reflections on the smooth water and enough detail in the dark stone to suggest night HDR. Frame the bridge and trails boldly so they read in a small catalogue card. Natural exposure and restrained colors. No interface, text, logos, readable signs, or watermarks.
 
 ## Native and refreshed captures, 2026-10-28
 

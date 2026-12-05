@@ -85,6 +85,9 @@ test('renders all apps, local screenshots, and a responsive directory', async ({
   expect(statusBox.x).toBeGreaterThanOrEqual(nameBox.x + nameBox.width);
   await expect(page.locator('[data-app]:visible')).toHaveCount(STARTER_APP_COUNT);
   await expect(page.getByRole('heading', { name: 'Bookfeed.io', exact: true })).toBeVisible();
+  for (const name of ['Bookfeed.io', 'Shutterweave']) {
+    await expect(page.getByRole('link', { name: `View ${name}`, exact: true })).toBeVisible();
+  }
   await expect(page.getByRole('heading', { name: 'Leaflit', exact: true })).toBeVisible();
   for (const name of ['Charms', 'DeviceControlDoctor', 'Earnest', 'Glims', 'Murten Utilities', 'Toolchord']) {
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
@@ -204,7 +207,7 @@ test('hidden metadata is absent from the directory, export and detail routes', a
   await expect(page.getByRole('combobox', { name: 'Category' }).locator('option', { hasText: 'Hidden fixture category' })).toHaveCount(0);
   const exported = await request.get('apps.json');
   expect(await exported.text()).not.toContain('hidden-fixture');
-  const detail = await request.get('apps/hidden-fixture/index.html');
+  const detail = await request.get('apps/hidden-fixture');
   expect(detail.status()).toBe(HTTP_NOT_FOUND);
   await page.getByRole('searchbox').fill('Hidden fixture');
   await expect(page.locator('[data-result-count]')).toHaveText('0 apps');
@@ -212,7 +215,11 @@ test('hidden metadata is absent from the directory, export and detail routes', a
 
 test('detail pages and screenshots work under a subpath', async ({ page }, testInfo) => {
   await page.goto('./?q=Dwindle');
-  await page.getByRole('heading', { name: 'Dwindle', exact: true }).getByRole('link').click();
+  const title = page.getByRole('heading', { name: 'Dwindle', exact: true }).getByRole('link');
+  await expect(title).toHaveAttribute('href', 'apps/dwindle');
+  await expect(page.getByRole('link', { name: 'View Dwindle', exact: true })).toHaveAttribute('href', 'apps/dwindle');
+  await title.click();
+  await expect(page).toHaveURL(/\/catalogue\/apps\/dwindle$/);
   await expect(page.getByRole('heading', { name: 'Dwindle', exact: true })).toBeVisible();
   await expect(page.locator('.detail-title .app-status')).toHaveText('Usable');
   await expect(page.locator('.maturity-note')).toContainText('Estimated:');

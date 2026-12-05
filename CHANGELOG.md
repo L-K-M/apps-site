@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Use clean app URLs such as `/apps/asterinked` and keep older detail links working.
+- Add the Bookfeed.io homepage screenshot and a labeled concept image for Shutterweave.
+
 - Audit 102 public repositories. Add Graphire Tablet, Klabautermann, LogBop, Megacars, Quadricochet, Radical Ramming Speed Racing, Roadstorm Racer!, Shutterweave, Spotlight Be Gone and Uninstall.
 - Refresh catalogue media and metadata, including Neutrodyne, Pageworn and Scadretto. Add public downloads for Foldover and Toolchord and credit Kai's Power GOO as Meltorama's inspiration.
 - Hide experimental apps by default. Select All stages or Experimental to include them.

@@ -91,9 +91,15 @@ test('builds a monorepo and a repo-less web app with portable media and links', 
   const detail = await readFile(join(output, 'apps/desktop/index.html'), 'utf8');
   assert.match(detail, /href="\.\.\/\.\.\/assets\/style.css"/);
   assert.match(detail, /src="\.\.\/\.\.\/assets\/media\//);
-  assert.match(detail, /https:\/\/directory\.example\.org\/tools\/apps\/desktop\//);
+  const canonical = '<link rel="canonical" href="https://directory.example.org/tools/apps/desktop">';
+  assert.ok(detail.includes(canonical));
+  const cleanDetail = await readFile(join(output, 'apps/desktop.html'), 'utf8');
+  assert.ok(cleanDetail.includes(canonical));
+  assert.ok(cleanDetail.includes('href="../assets/style.css"'));
+  assert.ok(cleanDetail.includes('src="../assets/media/'));
   const home = await readFile(join(output, 'index.html'), 'utf8');
   assert.match(home, /<h1 class="wordmark">Test Directory<\/h1>/);
+  assert.equal(home.split('href="apps/desktop"').length - 1, 2);
   // The carnival decorates only the directory and stays hidden until its script runs.
   assert.match(home, /<aside class="carnival" data-carnival aria-label="Carnival" hidden>/);
   assert.match(home, /<script src="assets\/carnival-key.js" defer><\/script><script src="assets\/carnival.js" defer><\/script>/);
@@ -105,7 +111,7 @@ test('builds a monorepo and a repo-less web app with portable media and links', 
   assert.match(webPage, /Open website/);
   assert.doesNotMatch(webPage, /Downloads|Source code/);
   assert.equal(webPage.split(APP.summary).length - 1, 3); // meta description, OG description, visible summary
-  assert.match(await readFile(join(output, 'sitemap.xml'), 'utf8'), /\/tools\/apps\/desktop\//);
+  assert.ok((await readFile(join(output, 'sitemap.xml'), 'utf8')).includes('<loc>https://directory.example.org/tools/apps/desktop</loc>'));
 });
 
 test('repo-local metadata overrides central entries while duplicates within a tier fail', async (t) => {
@@ -422,12 +428,16 @@ test('preview serves nested static pages, rejects escapes and implements HEAD an
   const server = await startPreview(output, { port: 0 });
   t.after(() => new Promise((accept) => server.close(accept)));
   const base = `http://127.0.0.1:${server.address().port}`;
-  const detail = await fetch(`${base}/apps/sample/`);
+  const detail = await fetch(`${base}/apps/sample?q=keep`, { redirect: 'manual' });
   assert.equal(detail.status, 200);
-  assert.match(await detail.text(), /Sample/);
-  const redirect = await fetch(`${base}/apps/sample?q=keep`, { redirect: 'manual' });
-  assert.equal(redirect.status, 301);
-  assert.equal(redirect.headers.get('location'), '/apps/sample/?q=keep');
+  assert.match(detail.headers.get('content-type'), /^text\/html/);
+  assert.match(await detail.text(), /href="\.\.\/assets\/style\.css"/);
+  for (const legacy of ['apps/sample/', 'apps/sample/index.html']) {
+    const response = await fetch(`${base}/${legacy}`);
+    assert.equal(response.status, 200);
+    assert.match(await response.text(), /href="\.\.\/\.\.\/assets\/style\.css"/);
+  }
+  assert.equal((await fetch(`${base}/apps/missing`)).status, 404);
   const head = await fetch(`${base}/assets/style.css`, { method: 'HEAD' });
   assert.equal(head.status, 200);
   assert.equal(await head.text(), '');

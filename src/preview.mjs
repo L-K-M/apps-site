@@ -1,7 +1,7 @@
 import { createServer, STATUS_CODES } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
-import { isWithin, resolveInside } from './paths.mjs';
+import { exists, isWithin, resolveInside } from './paths.mjs';
 
 const HTTP = Object.freeze({ OK: 200, MOVED_PERMANENTLY: 301, NOT_FOUND: 404, METHOD_NOT_ALLOWED: 405, INTERNAL_ERROR: 500 });
 const MIME = {
@@ -34,7 +34,11 @@ export async function startPreview(root, { host = '127.0.0.1', port = 4173 } = {
         return respond(response, HTTP.NOT_FOUND);
       }
 
-      let target = await resolveInside(root, `.${path}`);
+      let source = `.${path}`;
+      if (/\/apps\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(path) && await exists(resolve(root, `${source}.html`))) {
+        source += '.html';
+      }
+      let target = await resolveInside(root, source);
       if ((await stat(target)).isDirectory()) {
         if (!url.pathname.endsWith('/')) {
           response.writeHead(HTTP.MOVED_PERMANENTLY, { Location: `${url.pathname}/${url.search}` });

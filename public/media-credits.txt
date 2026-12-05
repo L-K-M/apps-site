@@ -202,6 +202,18 @@ Source: https://leafl.it/assets/library.jpg
 Permission: Reused in this catalogue at the project owner's request.
 
 ------------------------------------------------------------------------
+Bookfeed.io and Shutterweave
+
+File: catalogue/assets/bookfeed.png
+Source: https://bookfeed.io/ (public landing page, captured for this catalogue)
+Credit: Bookfeed.io. Homepage and logo appear in the screenshot.
+
+File: catalogue/assets/shutterweave.webp
+Credit: Generated with OpenAI ImageGen for this catalogue.
+The illustration depicts light trails as an example of long-exposure photography.
+
+------------------------------------------------------------------------
+
 December 2026 catalogue captures and upstream screenshots
 
 Charms (Impression picker): https://github.com/L-K-M/Charms/blob/c4ac065d27311f224d4bef89273051d3ac95906d/docs/design/impression-arrows.png

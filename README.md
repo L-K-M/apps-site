@@ -217,8 +217,11 @@ npm run build
 rsync -av --delete dist/ you@host:/var/www/apps/
 ```
 
-Serve that directory with ordinary index-file handling. No Node process, database or
-external font service is required on the host.
+Serve that directory with ordinary index-file handling. To keep app addresses
+slashless, configure the server to serve `apps/<id>.html` at `apps/<id>`.
+The bundled servers do this automatically. Existing directory-index URLs work
+on either setup. No Node process, database or external font service is required
+on the host.
 
 ### Docker Compose
 
