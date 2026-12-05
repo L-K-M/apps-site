@@ -94,9 +94,13 @@ function document(config, { title, description, content, prefix = '', path = '',
 `;
 }
 
+function appPath(app) {
+  return `apps/${app.id}`;
+}
+
 function renderApp(app) {
   const preview = app.screenshots[0];
-  const href = `apps/${app.id}/index.html`;
+  const href = appPath(app);
   const search = [app.name, app.summary, app.description ?? '', app.category, ...app.tags, ...app.features].join(' ');
 
   return `<li class="app-card" data-app data-search="${escapeHtml(search)}" data-category="${escapeHtml(app.category)}" data-platforms="${app.platforms.join(' ')}" data-maturity="${app.maturity ?? UNRATED_MATURITY}">
@@ -136,25 +140,24 @@ function renderHome(config, apps) {
   return document(config, { title: config.title, description: config.description ?? config.title, content, scripts, after: carnival(config.carnivalPrize) });
 }
 
-function renderDetail(config, app) {
-  const prefix = '../../';
+function renderDetail(config, app, prefix) {
   const description = app.description ? app.description.split(/\n\s*\n/).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('') : '';
   const links = Object.entries(LINK_LABELS).filter(([key]) => app.links[key]).map(([key, label]) => `<a class="app-link" href="${escapeHtml(app.links[key])}">${label}<span aria-hidden="true">↗</span></a>`).join('');
   const gallery = app.screenshots.map((image) => {
     const url = escapeHtml(mediaUrl(image.src, prefix));
-    return `<figure><a href="${url}" aria-label="View full-size screenshot: ${escapeHtml(image.alt)}"><img src="${url}" alt="${escapeHtml(image.alt)}" loading="lazy"></a>${image.caption ? `<figcaption>${escapeHtml(image.caption)}</figcaption>` : ''}</figure>`;
+    return `<figure><a href="${url}" aria-label="View full-size image: ${escapeHtml(image.alt)}"><img src="${url}" alt="${escapeHtml(image.alt)}" loading="lazy"></a>${image.caption ? `<figcaption>${escapeHtml(image.caption)}</figcaption>` : ''}</figure>`;
   }).join('');
 
   const content = `<main id="main" class="app-detail">
-    <a class="back-link" href="${prefix}index.html">← All apps</a>
+    <a class="back-link" href="${prefix}">← All apps</a>
     <header class="detail-heading"><p class="category-label">${escapeHtml(app.category)}</p><div class="detail-title">${appIcon(app, prefix)}<h1>${escapeHtml(app.name)}</h1>${appStatus(app)}</div><p class="detail-summary">${escapeHtml(app.summary)}</p>${app.maturityNote ? `<p class="maturity-note">${escapeHtml(app.maturityNote)}</p>` : ''}</header>
     <div class="detail-layout">
       <aside class="detail-facts"><dl><dt>Platforms</dt><dd>${platformIcons(app, prefix)}${app.platformsInferred ? '<small>Inferred from build files.</small>' : ''}</dd>${app.tags.length ? `<dt>Topics</dt><dd>${app.tags.map(escapeHtml).join(', ')}</dd>` : ''}</dl><nav class="app-links" aria-label="${escapeHtml(app.name)} links">${links}</nav></aside>
-      <div class="detail-body"><section class="description" aria-label="About ${escapeHtml(app.name)}">${description}</section>${app.features.length ? `<section class="features"><h2>What it does</h2><ul>${app.features.map((feature) => `<li>${escapeHtml(feature)}</li>`).join('')}</ul></section>` : ''}${gallery ? `<section class="gallery" aria-label="Screenshots">${gallery}</section>` : ''}</div>
+      <div class="detail-body"><section class="description" aria-label="About ${escapeHtml(app.name)}">${description}</section>${app.features.length ? `<section class="features"><h2>What it does</h2><ul>${app.features.map((feature) => `<li>${escapeHtml(feature)}</li>`).join('')}</ul></section>` : ''}${gallery ? `<section class="gallery" aria-label="App images">${gallery}</section>` : ''}</div>
     </div>
   </main>`;
 
-  return document(config, { title: `${app.name} · ${config.title}`, description: app.summary, content, prefix, path: `apps/${app.id}/` });
+  return document(config, { title: `${app.name} · ${config.title}`, description: app.summary, content, prefix, path: appPath(app) });
 }
 
 export function publicCatalogue(apps) {
@@ -168,11 +171,16 @@ export function publicCatalogue(apps) {
 
 export function renderSite(config, apps) {
   const files = new Map([['index.html', renderHome(config, apps)]]);
-  for (const app of apps) files.set(`apps/${app.id}/index.html`, renderDetail(config, app));
+  for (const app of apps) {
+    const path = appPath(app);
+    files.set(`${path}.html`, renderDetail(config, app, '../'));
+    // Directory-index hosts and existing bookmarks resolve relative assets one level deeper.
+    files.set(`${path}/index.html`, renderDetail(config, app, '../../'));
+  }
   files.set('apps.json', `${JSON.stringify({ schemaVersion: 1, apps: publicCatalogue(apps) }, null, 2)}\n`);
 
   if (config.url) {
-    const paths = ['', ...apps.map((app) => `apps/${app.id}/`)];
+    const paths = ['', ...apps.map(appPath)];
     files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((path) => `<url><loc>${escapeHtml(canonical(config, path))}</loc></url>`).join('')}</urlset>\n`);
   }
 

@@ -13,6 +13,7 @@
       "category": "Reading",
       "platforms": ["web"],
       "tags": ["RSS", "books", "authors"],
+      "screenshots": [{ "src": "assets/bookfeed.png", "alt": "Bookfeed.io homepage with the Make my Feed button" }],
       "links": { "website": "https://bookfeed.io/" }
     },
     {

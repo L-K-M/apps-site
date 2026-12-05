@@ -157,6 +157,7 @@
       "category": "Creative tools",
       "platforms": ["android"],
       "tags": ["photography", "camera", "HDR"],
+      "screenshots": [{ "src": "assets/shutterweave.webp", "alt": "Light trails on a stone bridge above a smooth river at dusk", "caption": "AI-generated long-exposure concept illustration." }],
       "links": {"source": "https://github.com/L-K-M/Shutterweave", "docs": "https://github.com/L-K-M/Shutterweave/blob/main/docs/implementation-plan.md"}
     },
     {
