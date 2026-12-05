@@ -5,8 +5,8 @@
     {
       "id": "bookfeed",
       "status": "visible",
-      "maturity": "usable",
-      "maturityNote": "Estimated: author lists and RSS feeds are documented; book coverage depends on Google Books.",
+      "maturity": "polished",
+      "maturityNote": "Author assessment. Book coverage depends on Google Books.",
       "name": "Bookfeed.io",
       "summary": "An RSS feed of new books from your favorite authors.",
       "description": "Add your favorite authors and subscribe in your RSS reader to follow their latest book releases.",
@@ -19,8 +19,8 @@
     {
       "id": "dwindle",
       "status": "visible",
-      "maturity": "usable",
-      "maturityNote": "Estimated: the public game provides a complete daily puzzle loop; long-term reliability and maintenance cannot be established from the site alone.",
+      "maturity": "polished",
+      "maturityNote": "Author assessment. The public game offers a complete daily puzzle loop.",
       "name": "Dwindle",
       "summary": "A daily word puzzle on a honeycomb grid that disappears as you solve it.",
       "description": "Trace hidden words through a hexagonal board. Letters drift away when they are no longer needed, until the board is empty. Daily puzzles are available in English, German, Spanish and Italian.",

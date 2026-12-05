@@ -184,6 +184,9 @@ test('finds all four Hauntware apps and browser/watch targets', async ({ page })
 
   await page.getByRole('button', { name: 'Clear', exact: true }).click();
   await page.getByRole('combobox', { name: 'Platform', exact: true }).selectOption('pebble');
+  await expect(page.locator('[data-app]:visible')).toHaveCount(1);
+  await expect(page.getByRole('heading', { name: 'Game & Pebble', exact: true })).toBeHidden();
+  await page.getByRole('combobox', { name: 'Maturity', exact: true }).selectOption('all');
   await expect(page.locator('[data-app]:visible')).toHaveCount(2);
   await expect(page.getByRole('heading', { name: 'Game & Pebble', exact: true })).toBeVisible();
   await page.getByRole('combobox', { name: 'Platform', exact: true }).selectOption('firefox');
@@ -191,14 +194,35 @@ test('finds all four Hauntware apps and browser/watch targets', async ({ page })
   await expect(page.getByRole('heading', { name: 'RSS Spy', exact: true })).toBeVisible();
 });
 
-test('maturity filters distinguish estimated usable and polished apps', async ({ page }) => {
+test('maturity filters distinguish usable and polished apps', async ({ page }) => {
   await page.goto('./?q=Jetty&maturity=polished');
   await expect(page.locator('[data-app]:visible')).toHaveCount(1);
   await expect(page.getByRole('heading', { name: 'Jetty', exact: true })).toBeVisible();
-  await page.getByRole('searchbox').fill('Dwindle');
+  await page.getByRole('searchbox').fill('LogBop');
   await expect(page.locator('[data-app]:visible')).toHaveCount(0);
   await page.getByRole('combobox', { name: 'Maturity', exact: true }).selectOption('usable');
-  await expect(page.getByRole('heading', { name: 'Dwindle', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'LogBop', exact: true })).toBeVisible();
+});
+
+test('uses the selected platform rating for BangniDraw', async ({ page }) => {
+  await page.goto('./?q=BangniDraw&platform=android');
+  const card = page.locator('[data-app]').filter({ hasText: '帮你Draw' });
+  const stage = page.getByRole('combobox', { name: 'Maturity', exact: true });
+  const platform = page.getByRole('combobox', { name: 'Platform', exact: true });
+
+  await expect(card).toBeVisible();
+  await expect(card.locator('.app-status')).toHaveText('Polished');
+  for (const desktop of ['macos', 'linux']) {
+    await platform.selectOption(desktop);
+    await expect(card).toBeHidden();
+  }
+  await stage.selectOption('experimental');
+  await expect(card).toBeVisible();
+  await expect(card.locator('.app-status')).toHaveText('Experimental');
+  await stage.selectOption('all');
+  await expect(card.locator('.app-status')).toHaveText('Experimental');
+  await platform.selectOption('android');
+  await expect(card.locator('.app-status')).toHaveText('Polished');
 });
 
 test('hidden metadata is absent from the directory, export and detail routes', async ({ page, request }) => {
@@ -221,8 +245,8 @@ test('detail pages and screenshots work under a subpath', async ({ page }, testI
   await title.click();
   await expect(page).toHaveURL(/\/catalogue\/apps\/dwindle$/);
   await expect(page.getByRole('heading', { name: 'Dwindle', exact: true })).toBeVisible();
-  await expect(page.locator('.detail-title .app-status')).toHaveText('Usable');
-  await expect(page.locator('.maturity-note')).toContainText('Estimated:');
+  await expect(page.locator('.detail-title .app-status')).toHaveText('Polished');
+  await expect(page.locator('.maturity-note')).toContainText('Author assessment.');
   await expectBundledFonts(page);
   await expect(page.locator('.detail-facts').getByRole('img', { name: 'Web', exact: true })).toBeVisible();
   await expectRenderedPlatformIcons(page);
@@ -242,6 +266,7 @@ test('HTML remains usable with JavaScript disabled', async ({ browser, baseURL }
   const page = await context.newPage();
   await page.goto(baseURL);
   await expect(page.locator('[data-app]')).toHaveCount(STARTER_APP_COUNT);
+  await expect(page.locator('[data-app][data-maturity=experimental]:visible')).toHaveCount(0);
   await expect(page.getByRole('searchbox')).toBeHidden();
   await expect(page.locator('.carnival')).toBeHidden();
   await page.getByRole('heading', { name: 'Jetty', exact: true }).getByRole('link').click();

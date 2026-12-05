@@ -101,9 +101,11 @@ function appPath(app) {
 function renderApp(app) {
   const preview = app.screenshots[0];
   const href = appPath(app);
+  const platformMaturity = app.platformMaturity ? ` data-platform-maturity="${escapeHtml(JSON.stringify(app.platformMaturity))}"` : '';
+  const hidden = app.maturity === 'experimental' ? ' hidden' : '';
   const search = [app.name, app.summary, app.description ?? '', app.category, ...app.tags, ...app.features].join(' ');
 
-  return `<li class="app-card" data-app data-search="${escapeHtml(search)}" data-category="${escapeHtml(app.category)}" data-platforms="${app.platforms.join(' ')}" data-maturity="${app.maturity ?? UNRATED_MATURITY}">
+  return `<li class="app-card" data-app data-search="${escapeHtml(search)}" data-category="${escapeHtml(app.category)}" data-platforms="${app.platforms.join(' ')}" data-maturity="${app.maturity ?? UNRATED_MATURITY}"${platformMaturity}${hidden}>
     <div class="card-heading"><h2><a href="${href}">${escapeHtml(app.name)}</a></h2>${appStatus(app)}</div>
     <p class="app-summary">${escapeHtml(app.summary)}</p>
     <p class="app-meta">${platformIcons(app)}</p>
@@ -116,6 +118,7 @@ function options(values, label) {
 }
 
 function renderHome(config, apps) {
+  const visibleCount = apps.filter((app) => app.maturity !== 'experimental').length;
   const categories = [...new Set(apps.map((app) => app.category))].sort((a, b) => a.localeCompare(b, 'en'));
   const platforms = Object.entries(PLATFORMS).filter(([id]) => apps.some((app) => app.platforms.includes(id)));
   const content = `<header class="site-header">
@@ -130,7 +133,7 @@ function renderHome(config, apps) {
       <select name="maturity" aria-label="Maturity">${options([['all', 'All stages'], ...Object.entries(MATURITY), [UNRATED_MATURITY, 'Not assessed']], 'Hide experimental')}</select>
       <button type="reset">Clear</button>
     </form>
-    <p class="result-count" data-result-count role="status" aria-live="polite">${apps.length} ${apps.length === 1 ? 'app' : 'apps'}</p>
+    <p class="result-count" data-result-count role="status" aria-live="polite">${visibleCount} ${visibleCount === 1 ? 'app' : 'apps'}</p>
     <ul class="app-grid">${apps.map(renderApp).join('')}</ul>
     <div class="empty-state" data-empty hidden><h2>No matching apps</h2><p>Try a different search or clear the filters.</p><button type="button" data-clear>Clear filters</button></div>
     ${apps.length ? '' : '<p class="catalogue-empty">The directory has no entries yet.</p>'}

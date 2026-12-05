@@ -53,10 +53,10 @@
       "kind": "documented-fixture"
     },
     "assets/bangnidraw.png": {
-      "sha256": "059ae7f29cad0938714e6c5f52e5b50c3736bb441faf3be032a6f58a75941297",
-      "source": "BangniDraw@46b40ce; source desktop app captured under Xvfb on Linux, 2026-10-27",
-      "syntheticData": "Landscape painted using the application brush and fill tools: sky, sun, cloud, hills and tree. No imported personal artwork or photos.",
-      "kind": "generated-artwork"
+      "sha256": "991ff5fe7c8eedb65398d447c12b10fe5c8a72a49b837f218dcfb42c4ce00480",
+      "source": "BangniDraw v1.3.0 (a165549e0ab957d210504bc6af40aa2c1ac0698b), published APK verified against its SHA-256 file; Android 36 tablet emulator.",
+      "syntheticData": "Actual Android canvas, layer panel and tool rail with an original synthetic Sunset Lake tracing image. Fresh emulator with network services disabled. No personal artwork, device account or desktop pixels.",
+      "kind": "synthetic-capture"
     },
     "assets/bootcaptain.png": {
       "sha256": "03474d94566d017682e74e17358a81bb5f8ae9795ba29803c89c294832e21c0b",
@@ -173,10 +173,10 @@
       "kind": "public-demo"
     },
     "assets/neutrodyne.png": {
-      "sha256": "e86966b75e2347acbb4336e651fa9cea3c2d2905b22f84ff7cdbf74c54fb5913",
-      "source": "Neutrodyne@b6ea6d3116c6a7ed34afc97b2c2f5775c4eaa8d0 feature/feeds/screenshots/desktop/m10-screen-0-light.png.",
-      "syntheticData": "Upstream desktop UI test image. Generic Episode 1 through Episode 8 rows and placeholder art. No live subscriptions, account, paths or real episode information are shown.",
-      "kind": "verified-upstream-fixture"
+      "sha256": "b771ed746490f26e6aa5d4cab81cfd18b9e4b57e0de12ab41e4a6f45e30ba0dd",
+      "source": "Neutrodyne@b6ea6d3116c6a7ed34afc97b2c2f5775c4eaa8d0 built from public source on an Android 36 tablet emulator.",
+      "syntheticData": "Actual playback of the invented Studio Field Notes podcast. The generated RSS feed, artwork and sample audio were served over loopback on a fresh emulator without an account or live subscriptions. The capture was resized to 1600 pixels wide.",
+      "kind": "synthetic-capture"
     },
     "assets/obtainintosh.png": {
       "sha256": "82477f8c2eed2a13f72abb2f5aa676cb4e33ca27e21b18b0a640cf717bd7042c",

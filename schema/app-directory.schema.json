@@ -17,6 +17,8 @@
   },
   "definitions": {
     "text": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "maturity": { "enum": ["experimental", "usable", "polished"] },
+    "platform": { "enum": ["macos", "windows", "linux", "android", "ios", "web", "firefox", "chrome", "pebble", "rg-nano"] },
     "media": {
       "type": "object",
       "additionalProperties": false,
@@ -39,12 +41,17 @@
         "description": { "$ref": "#/definitions/text" },
         "category": { "$ref": "#/definitions/text" },
         "path": { "type": "string", "minLength": 1 },
-        "maturity": { "enum": ["experimental", "usable", "polished"] },
+        "maturity": { "$ref": "#/definitions/maturity" },
+        "platformMaturity": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/definitions/platform" },
+          "additionalProperties": { "$ref": "#/definitions/maturity" }
+        },
         "maturityNote": { "$ref": "#/definitions/text" },
         "platforms": {
           "type": "array",
           "uniqueItems": true,
-          "items": { "enum": ["macos", "windows", "linux", "android", "ios", "web", "firefox", "chrome", "pebble", "rg-nano"] }
+          "items": { "$ref": "#/definitions/platform" }
         },
         "tags": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/text" } },
         "features": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/text" } },
@@ -61,7 +68,7 @@
           }
         }
       },
-      "dependencies": { "maturityNote": ["maturity"] }
+      "dependencies": { "maturityNote": ["maturity"], "platformMaturity": ["maturity", "platforms"] }
     }
   }
 }

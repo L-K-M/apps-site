@@ -64,7 +64,6 @@ exact source revisions, sample content and file hashes. Attribution is in
 | Files | Content and method |
 |---|---|
 | charms.png | Upstream Impression picker screenshot and sample Unicode character proof |
-| neutrodyne.png | Upstream M10 desktop Feeds test snapshot with generic episodes |
 | pageworn.png, pageworn-library.png | Upstream Android emulator player and library, using demo books |
 | earnest.png, foldover.png, toolchord.png | Current web front page with sample articles, demo sync comparison, and upstream Synthwave snapshot |
 | klabautermann.png, poltergeist.png | Upstream container panel test and comparison of invented text files |
@@ -78,6 +77,17 @@ revisions of earlier captures. Older synthetic views with subsequent UI changes,
 including Copywraith, Coreography, GitEnough, Invoque, Jetty, LLimit, Shortking,
 Sweetbriar, TopDrawer and Zap, still carry their original capture revisions.
 Their latest interfaces have not been recaptured.
+
+## BangniDraw and Neutrodyne Android captures
+
+`bangnidraw.png` shows the released BangniDraw v1.3.0 Android app on a
+fresh Android 36 tablet emulator. The canvas contains an invented sunset
+landscape added through Tracing image. The Layers panel is open.
+
+`neutrodyne.png` shows the current Android build playing an invented Studio
+Field Notes podcast episode on the same emulator. An RSS feed, cover art and
+sample audio were served over loopback. The capture was resized to 1600 pixels
+wide.
 
 ## Bookfeed.io and Shutterweave
 
@@ -234,7 +244,6 @@ app pixels were not edited. These existing captures are retained.
 |---|---|---|
 | amberfader.png | `Amberfader@069b023` | PySide6 main window grabbed offscreen; sample track |
 | baegun.png | `Baegun@7e4d1bf` | Built frontend in Chromium, mocked Tauri IPC; sample conversion queue |
-| bangnidraw.png | `BangniDraw@46b40ce` | Desktop app under Xvfb; landscape painted with the app's brush and fill tools via scripted input |
 | combray.png | `Combray@380f2f0` | Recent sheet rendered by Robolectric from a seeded database; sample pages on example domains |
 | copywraith.png | `Copywraith@39bdc1f` | Frontend in Chromium, mocked Tauri IPC; sample clipboard entries |
 | eko.png | `Eko@8031ee8` | Android companion's Compose UI rendered by Robolectric; two sample paired Macs |

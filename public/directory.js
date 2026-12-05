@@ -6,7 +6,13 @@
   const fields = ['q', 'platform', 'maturity', 'category'];
 
   const normalise = (value) => value.normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('en');
-  const indexedRows = rows.map((row) => ({ row, search: normalise(row.dataset.search) }));
+  const maturityLabels = new Map([...form.elements.maturity.options].map((option) => [option.value, option.textContent]));
+  const indexedRows = rows.map((row) => ({
+    row,
+    search: normalise(row.dataset.search),
+    platformMaturity: row.dataset.platformMaturity ? JSON.parse(row.dataset.platformMaturity) : undefined,
+    badge: row.querySelector('.app-status'),
+  }));
 
   function restore() {
     const query = new URLSearchParams(location.search);
@@ -18,9 +24,14 @@
     const words = normalise(values.q).trim().split(/\s+/).filter(Boolean);
     let count = 0;
 
-    for (const { row, search } of indexedRows) {
+    for (const { row, search, platformMaturity, badge } of indexedRows) {
+      const rating = platformMaturity?.[values.platform] ?? row.dataset.maturity;
       const maturityMatches = values.maturity === 'all'
-        || (values.maturity ? row.dataset.maturity === values.maturity : row.dataset.maturity !== 'experimental');
+        || (values.maturity ? rating === values.maturity : rating !== 'experimental');
+      if (badge.dataset.maturity !== rating) {
+        badge.dataset.maturity = rating;
+        badge.textContent = maturityLabels.get(rating);
+      }
       const visible = words.every((word) => search.includes(word))
         && (!values.category || row.dataset.category === values.category)
         && (!values.platform || row.dataset.platforms.split(' ').includes(values.platform))

@@ -164,6 +164,8 @@ test('a scared monster runs off and drops a ticket to an app', async ({ page }, 
 test('keyboard users scare monsters with a button and reach the ticket', async ({ page }) => {
   const errors = await openCarnival(page);
   await expect(page.getByRole('complementary', { name: 'Carnival' })).toBeVisible();
+  await page.getByRole('searchbox').fill('Bookfeed.io');
+  await expect(page.locator('[data-app]:visible')).toHaveCount(1);
   const scare = page.getByRole('button', { name: 'Scare a monster', exact: true });
   await scare.focus();
   await page.keyboard.press('Enter');
@@ -172,7 +174,7 @@ test('keyboard users scare monsters with a button and reach the ticket', async (
   await expect(ticket).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(ticket.getByRole('link')).toBeFocused();
-  await expect(ticket.getByRole('link')).toHaveAttribute('href', APP_PAGE);
+  await expect(ticket.getByRole('link')).toHaveAttribute('href', 'apps/bookfeed');
 
   await page.keyboard.press('Escape');
   await expect(ticket).toHaveCount(0);

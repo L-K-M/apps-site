@@ -5,8 +5,8 @@
     {
       "id": "amberfader",
       "status": "visible",
-      "maturity": "experimental",
-      "maturityNote": "Estimated: the browser adapter's playback selectors are still marked unverified in the development notes.",
+      "maturity": "usable",
+      "maturityNote": "Author assessment. The browser playback adapter is still being verified against its supported sites.",
       "name": "Amberfader",
       "summary": "A compact desktop remote for YouTube Music playing in Firefox.",
       "description": "Firefox handles playback. Amberfader provides a separate desktop control panel, connected through Native Messaging. It supports Firefox installed as a system package or Flatpak.",
@@ -47,8 +47,8 @@
     {
       "id": "gitenough",
       "status": "visible",
-      "maturity": "usable",
-      "maturityNote": "Estimated: everyday Git workflows and the branch graph are implemented; setup is source-oriented and the Linux UI remains incomplete.",
+      "maturity": "experimental",
+      "maturityNote": "Author assessment. The Linux port still lacks parts of the Mac workflow.",
       "name": "GitEnough",
       "summary": "A very simple native Mac Git client with a branch graph.",
       "description": "Clone repositories, review staged changes and navigate commit history with a branch graph. The native app requires macOS 26 or later. A GTK 4 port builds from source on Ubuntu.",
@@ -120,8 +120,8 @@
     {
       "id": "vervellum",
       "status": "visible",
-      "maturity": "usable",
-      "maturityNote": "Estimated: search, citations and the hotkey panel are implemented; Linux window behaviour and provider setup still have limitations.",
+      "maturity": "polished",
+      "maturityNote": "Author assessment. Platform setup and window behavior can vary.",
       "name": "Vervellum",
       "summary": "An LLM search/research panel that opens with a hotkey and shows its sources.",
       "description": "Summon a research panel from the keyboard, look things up, and inspect the sources behind the response.",

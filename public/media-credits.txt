@@ -217,7 +217,8 @@ The illustration depicts light trails as an example of long-exposure photography
 December 2026 catalogue captures and upstream screenshots
 
 Charms (Impression picker): https://github.com/L-K-M/Charms/blob/c4ac065d27311f224d4bef89273051d3ac95906d/docs/design/impression-arrows.png
-Neutrodyne (Feeds test snapshot): https://github.com/L-K-M/Neutrodyne/blob/b6ea6d3116c6a7ed34afc97b2c2f5775c4eaa8d0/feature/feeds/screenshots/desktop/m10-screen-0-light.png
+BangniDraw (Android v1.3.0 with sample tracing art): https://github.com/L-K-M/BangniDraw/releases/tag/v1.3.0
+Neutrodyne (Android player with a sample podcast): https://github.com/L-K-M/Neutrodyne/tree/b6ea6d3116c6a7ed34afc97b2c2f5775c4eaa8d0
 Pageworn (emulator player and library): https://github.com/L-K-M/Pageworn/tree/67e696195e18884688ddcdeb0ac2e0caefb8beb8/docs/evidence
 Scadretto (native editor with its mounting-plate fixture): https://github.com/L-K-M/Scadretto/tree/162d87cf9ede8f105c8092c2991c14042f2779c0
 LogBop: https://github.com/L-K-M/LogBop/tree/25e13fb688c58adacc685dc611242518428e2e0b
