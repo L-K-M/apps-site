@@ -39,8 +39,10 @@ Open <http://127.0.0.1:4173>. The generated site is in `dist/`.
 
 The starter catalogue contains 95 apps, covering the public L-K-M app repositories
 and standalone entries. [Repository audit](docs/catalogue-inventory.md).
-The directory initially hides experimental apps. Select **All stages** or
-**Experimental** in the Maturity filter to see them.
+The directory hides experimental apps on first load, including with JavaScript
+disabled. Select **All stages** or **Experimental** in the Maturity filter to
+see them. When a platform is selected, the directory uses its specific rating
+where one is available.
 Maturity includes author-stated ratings and documented best-effort estimates. Edit
 `catalogue/*.json` to assess them or change the selection. Screenshot snapshots are
 credited in [`catalogue/assets/README.md`](catalogue/assets/README.md).
@@ -122,6 +124,7 @@ entries take precedence over central entries, including their visibility.
 | `description` | Optional plain text; blank lines separate paragraphs |
 | `maturity` | `experimental`, `usable`, or `polished`; omitted means “Not assessed” |
 | `maturityNote` | Explanation of the supplied maturity assessment |
+| `platformMaturity` | Optional ratings keyed by declared platform. Other platforms use `maturity`. |
 | `platforms` | `macos`, `windows`, `linux`, `android`, `ios`, `web`, `firefox`, `chrome`, `pebble`, `rg-nano` |
 | `path` | App directory relative to the manifest; default `.` |
 | `tags`, `features` | Search keywords and a list of features |

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Apply the default maturity filter before JavaScript loads and use BangniDraw's platform-specific ratings when filtering.
+- Draw carnival tickets from apps that match the current filters.
+- Update author-assigned app ratings and show BangniDraw on Android and Neutrodyne's playback interface.
+
 - Use clean app URLs such as `/apps/asterinked` and keep older detail links working.
 - Add the Bookfeed.io homepage screenshot and a labeled concept image for Shutterweave.
 

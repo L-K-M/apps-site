@@ -1631,7 +1631,7 @@
   }
 
   function randomApp() {
-    const links = [...document.querySelectorAll('[data-app] h2 a')];
+    const links = [...document.querySelectorAll('[data-app]:not([hidden]) h2 a')];
     return links.length ? links[Math.floor(Math.random() * links.length)] : null;
   }
 

@@ -16,8 +16,8 @@
     {
       "id": "asterinked", "name": "Asterinked",
       "status": "visible",
-      "maturity": "usable",
-      "maturityNote": "Estimated: annotation, drafts and vector PDF export are implemented; device coverage is still uncertain.",
+      "maturity": "polished",
+      "maturityNote": "Author assessment. Supports PDF annotation, drafts and vector PDF export.",
       "summary": "Annotate PDFs with a pressure-sensitive stylus on Android.",
       "description": "Write, highlight and erase ink, then export an annotated PDF with vector strokes and selectable original text. Drafts stay on-device. Requires Android 10 or later.",
       "category": "Productivity", "platforms": ["android"], "tags": ["PDF", "annotation", "stylus"],
@@ -38,13 +38,14 @@
     {
       "id": "bangnidraw", "name": "帮你Draw",
       "status": "visible",
-      "maturity": "usable",
-      "maturityNote": "Estimated: layered painting and persistent undo are packaged; the author still lists real-device acceptance as unverified.",
+      "maturity": "polished",
+      "platformMaturity": { "linux": "experimental", "macos": "experimental" },
+      "maturityNote": "Author assessment. Android is polished. The macOS and Linux versions are experimental.",
       "summary": "Layered drawing and painting with pressure-sensitive pens and pigment colour mixing.",
       "description": "Sketch with pencils and brushes, mix colours, smudge, fill, and work with layers. Built for Android and the S Pen, with desktop shells for macOS and Linux.",
       "category": "Creative tools", "platforms": ["android", "macos", "linux"], "tags": ["BangniDraw", "drawing", "painting", "S Pen"],
       "icon": { "src": "assets/bangnidraw-icon.png", "alt": "帮你Draw icon" },
-      "screenshots": [{ "src": "assets/bangnidraw.png", "alt": "BangniDraw on Linux with a painted landscape of sky, sun, cloud, birds, green hills and a tree beside its tool rail" }],
+      "screenshots": [{ "src": "assets/bangnidraw.png", "alt": "BangniDraw on an Android tablet showing a sample mountain and lake image, Layers panel and drawing tools", "caption": "Android with a sample tracing image." }],
       "links": { "source": "https://github.com/L-K-M/BangniDraw", "download": "https://github.com/L-K-M/BangniDraw/releases/latest" }
     },
     {
@@ -72,8 +73,8 @@
     {
       "id": "claude-replicant", "name": "Claude Replicant",
       "status": "visible",
-      "maturity": "usable",
-      "maturityNote": "Estimated: profiles and isolated logins are implemented with a live smoke test; it relies on an undocumented Claude Desktop switch, and no release is published.",
+      "maturity": "polished",
+      "maturityNote": "Author assessment. Profiles keep their logins separate. Claude Desktop support depends on an undocumented launch switch.",
       "summary": "Run several Claude Desktop or ChatGPT instances side by side on one Mac, each logged into a different account.",
       "description": "A fork of swissgrammie/claude-many. Each profile gets a private data directory with its own login, cookies and Claude Code or Codex settings; add, start, stop and rename profiles from one list. Your normal Claude and ChatGPT logins stay as they are. Requires macOS 14 or later.",
       "category": "Utilities", "platforms": ["macos"], "tags": ["Claude", "ChatGPT", "profiles", "accounts", "fork"],
@@ -107,8 +108,8 @@
     {
       "id": "dockvac", "name": "DockVac",
       "status": "visible",
-      "maturity": "usable",
-      "maturityNote": "Estimated: scanning and reviewable cleanup are documented with a working build path; installation remains source-oriented.",
+      "maturity": "polished",
+      "maturityNote": "Author assessment. The app previews Docker cleanup operations before running them. Build from source.",
       "summary": "Inspect Docker disk usage as a treemap and remove selected items.",
       "description": "Shows images, containers, volumes and build cache by size. Review a cleanup plan with the corresponding Docker commands before removing individual items. Requires macOS 13 or later and a local Docker daemon.",
       "category": "Developer tools", "platforms": ["macos"], "tags": ["Docker", "disk usage", "cleanup"],
@@ -176,8 +177,8 @@
     {
       "id": "kararead", "name": "Kararead",
       "status": "visible",
-      "maturity": "usable",
-      "maturityNote": "Estimated: article reading, lists and settings are implemented; this remains an early, server-dependent Android client.",
+      "maturity": "polished",
+      "maturityNote": "Author assessment. Reading and saved articles use a Karakeep server.",
       "summary": "Read articles from your Karakeep library on Android.",
       "description": "An independent Karakeep client with a focused article reader, configurable reading settings and saved lists. Connect it to your existing Karakeep server with an API key.",
       "category": "Reading", "platforms": ["android"], "tags": ["Karakeep", "read it later", "self-hosted"],
@@ -219,8 +220,8 @@
     {
       "id": "monkeys-paw", "name": "Monkey's Paw",
       "status": "visible",
-      "maturity": "experimental",
-      "maturityNote": "Estimated: the picker, placeholders, delivery and sync are implemented on every platform, but no release is published and owner acceptance on real devices is still open.",
+      "maturity": "polished",
+      "maturityNote": "Author assessment. Available from source, with prompt search, placeholders and sync.",
       "summary": "Pick a Markdown prompt, fill its placeholders and deliver the result into the field you are typing in.",
       "description": "A hotkey picker pastes into the current field on macOS and Linux; Android offers a picker keyboard and Copy entry points. Prompts are plain Markdown files. An optional Assistant writes and reviews prompts, and a self-hosted server syncs libraries between devices.",
       "category": "Productivity", "platforms": ["macos", "linux", "android"], "tags": ["prompts", "Markdown", "LLM", "keyboard", "sync"],
@@ -231,13 +232,13 @@
     {
       "id": "neutrodyne", "name": "Neutrodyne",
       "status": "visible",
-      "maturity": "experimental",
-      "maturityNote": "Estimated: Android and desktop builds and an optional sync server are in development. No public release is available.",
+      "maturity": "usable",
+      "maturityNote": "Author assessment. Android and desktop builds and an optional sync server are in development. No public release is available.",
       "summary": "Organize podcasts and YouTube channels into group feeds on Android and desktop.",
       "description": "Each group has its own newest-first episode feed. The app supports OPML imports, playback queues and downloads. An optional self-hosted server keeps subscriptions, groups and listening progress in sync and refreshes feeds while the apps are closed.",
       "category": "Music", "platforms": ["android", "windows", "macos", "linux"], "tags": ["podcasts", "YouTube", "OPML", "sync", "self-hosted"],
       "icon": { "src": "assets/neutrodyne-icon.png", "alt": "Neutrodyne icon" },
-      "screenshots": [{"src": "assets/neutrodyne.png", "alt": "Neutrodyne desktop Feeds screen with episode rows, filters and playback controls", "caption": "Desktop interface test capture with sample episodes."}],
+      "screenshots": [{"src": "assets/neutrodyne.png", "alt": "Neutrodyne playing a sample podcast episode on Android, with a Pause button, progress bar and skip controls", "caption": "Android playback with a sample podcast."}],
       "links": {"source": "https://github.com/L-K-M/Neutrodyne", "docs": "https://github.com/L-K-M/Neutrodyne/blob/main/docs/PLAN.md"}
     },
     {
@@ -332,8 +333,8 @@
     {
       "id": "sortomat", "name": "Sortomat",
       "status": "visible",
-      "maturity": "usable",
-      "maturityNote": "Estimated: matching rules and undoable file moves are implemented; source installation and model-assisted decisions require care.",
+      "maturity": "experimental",
+      "maturityNote": "Author assessment. Review matched rules and model suggestions before moving files.",
       "summary": "Organize incoming Mac files with folder rules and optional language-model classification.",
       "description": "Match files by names, dates, tags and contents, then move them into templated destinations. Optional language-model steps choose from an allowed folder set. Moves are journaled and undoable. Requires macOS 13 or later.",
       "category": "Utilities", "platforms": ["macos"], "tags": ["files", "automation", "OCR"],

@@ -6,8 +6,8 @@
     {
       "id": "seance", "name": "Séance",
       "status": "visible",
-      "maturity": "usable",
-      "maturityNote": "Estimated: SSH and sync workflows are implemented; mobile distribution and platform integration still have rough edges.",
+      "maturity": "polished",
+      "maturityNote": "Author assessment. Hauntware ships SSH sessions, connection profiles and optional encrypted sync.",
       "summary": "An SSH client with terminal sessions, a file browser and optional encrypted sync.",
       "category": "Networking",
       "path": "seance/app/seance_app",

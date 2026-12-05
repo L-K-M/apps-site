@@ -6,8 +6,8 @@
     {
       "id": "seance", "name": "Séance",
       "status": "visible",
-      "maturity": "usable",
-      "maturityNote": "Estimated: SSH sessions, profiles and encrypted sync are implemented; mobile distribution and platform differences remain rough edges.",
+      "maturity": "polished",
+      "maturityNote": "Author assessment. Hauntware ships SSH sessions, connection profiles and optional encrypted sync.",
       "summary": "Connect to remote machines over SSH, with a file browser and optional encrypted sync.",
       "description": "Hauntware's SSH client, with terminal sessions, stored server profiles, ProxyJump chains, a remote file browser and an optional session-aware assistant. Downloads ship from the Hauntware suite releases.",
       "category": "Networking", "platforms": ["macos", "windows", "linux", "android", "ios"], "tags": ["Hauntware", "SSH", "terminal", "sync"],

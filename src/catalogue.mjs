@@ -87,6 +87,9 @@ async function readManifest(file, tier) {
 
   for (const app of manifest.apps) {
     const status = app.status ?? AppVisibility.VISIBLE;
+    for (const platform of Object.keys(app.platformMaturity ?? {})) {
+      if (!app.platforms.includes(platform)) throw new Error(`${file}: ${app.id} has a maturity rating for unlisted platform ${platform}`);
+    }
     apps.push({
       ...app,
       status,
