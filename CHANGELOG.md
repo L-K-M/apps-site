@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Audit 102 public repositories. Add Graphire Tablet, Klabautermann, LogBop, Megacars, Quadricochet, Radical Ramming Speed Racing, Roadstorm Racer!, Shutterweave, Spotlight Be Gone and Uninstall.
+- Refresh catalogue media and metadata, including Neutrodyne, Pageworn and Scadretto. Add public downloads for Foldover and Toolchord and credit Kai's Power GOO as Meltorama's inspiration.
+- Hide experimental apps by default. Select All stages or Experimental to include them.
+
 - Add Pageworn, an Android Audiobookshelf player, and Scadretto, a planned OpenSCAD CAD editor for Mac, with reviewed media. Audit all 92 public repositories; exclude Keycap, Livery and Updraft as shared libraries.
 
 - Add Charms, DeviceControlDoctor, Earnest, Glims, Murten Utilities and Toolchord with reviewed screenshots. Audit all 87 public repositories; exclude Rigi as a UI framework.

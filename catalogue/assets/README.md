@@ -4,7 +4,7 @@
 
 Every screenshot used by a published Mac-app entry is recorded in
 [`docs/macos-screenshots.json`](../../docs/macos-screenshots.json), initially reviewed
-on 2026-10-28 and extended for the November additions on 2026-11-16. Each record describes the exact source, sample content and SHA-256 of
+on 2026-10-28 and updated as images change. Each record describes the exact source, sample content and SHA-256 of
 its image. The catalogue test rejects a missing local image or a changed image
 whose pixels have not been reviewed and its hash updated. Hidden entries are
 outside the published-site review. Some cross-platform apps show their existing
@@ -30,26 +30,15 @@ review to the pixels; it cannot detect personal data automatically.
 
 ## November additions, 2026-11-16
 
-These six images have been visually reviewed and recorded with their exact hashes
-in `docs/macos-screenshots.json`. The two upstream snapshots are unchanged. Their
-source repositories release the images under the Unlicense. The new native and web
-captures use production views with inert fixtures or isolated factory defaults,
-not live accounts or user documents. Credits and source-license notices ship in
+The retained images from this pass were visually reviewed and recorded with their exact hashes
+in `docs/macos-screenshots.json`. The native captures use production views with inert fixtures or isolated factory
+defaults. Their source repositories release their own content under the Unlicense. Credits and source-license notices ship in
 `public/media-credits.txt`.
 
 | File | Source | Content / method |
 |---|---|---|
-| charms.png | `Charms@5f0cefd5e507f885411bd97ecbf73f18e7e6c270`, `docs/screenshots/picker-arrows.png` | Released v0.1.0 picker and staged TextEdit text; upstream provenance documents isolated `CHARMS_HOME` |
-| toolchord.png | `Toolchord@c5c10e62d94a4fa03178dc91d681361bbb82bdfd`, `docs/images/search-json.png` | JSON fixture matches `SnapshotRenderer.swift`'s `search-json` scenario; memory clipboard/preferences and fixed clock; opaque snapshot material |
-| earnest.png | `Earnest@d0ccb25d482777db395dc903306deb19180fee45` | Unchanged web client in headless Chromium; every API request is an in-memory fixture, all external origins and writes blocked; three example feeds, five invented articles, fixed UTC clock |
-| glims.png | `Glims@ab117c7039608647b7952ebf0a9c46e1edf58583` | Unchanged Preferences panel rendered offscreen with a fresh defaults suite; no image engine or documents; source GPL-3.0-or-later, Rigi chrome Unlicense |
 | device-control-doctor.png | `DeviceControlDoctor@a188f1ecbbd05e713ab1019b04d2c31546e49603` | Actual MainView, three invented watch-list apps and permission/test states; copied store init, persistence and process helpers neutralized; no system queries or repairs |
 | murten-utilities.png | `MurtenUtilities@43877fb43b2f876e710f5d1b17e62897fea130ba` | Actual HomeView at 1280x500, real registry descriptors, inert module providers and services; no AppModel.start or watchers; available tiles do not certify module functionality |
-
-Reproduce the Glims Preferences image on macOS with
-`python3 scripts/screenshots/capture-glims.py`. It downloads the two pinned public
-Preferences files and builds against pinned Rigi. It never runs the editor or its
-engine. The image and caption show Preferences, not proof of image-editing acceptance.
 
 Reproduce the two utility views with
 `python3 scripts/screenshots/capture-new-mac-utilities.py` on macOS with the
@@ -65,17 +54,31 @@ all requests without starting even a local HTTP server. No backend, database,
 real session or feed is involved. The source and first-party brand artwork are
 released under the Unlicense.
 
-## November additions, 2026-11-21
+## December additions and refresh, 2026-12-05
 
-These two images have been visually reviewed and recorded with their exact hashes
-in `docs/macos-screenshots.json`. Both source repositories release the content
-under the Unlicense. Credits and source-license notices ship in
-`public/media-credits.txt`.
+The reviewed images below use current public source or current upstream captures.
+The [privacy and provenance register](../../docs/macos-screenshots.json) records
+exact source revisions, sample content and file hashes. Attribution is in
+[media credits](../../public/media-credits.txt).
 
-| File | Source | Content / method |
-|---|---|---|
-| pageworn.png | `Pageworn@4027f0e1acb9fbc720a3f37fad64004a7bf80d9c`, `docs/evidence/m1-v04-player-night-api37.png` | Unchanged M1 milestone evidence: the debug build's demo library on an API 37 emulator, night player at 1.5x; no server, account or real library |
-| scadretto.png | `Scadretto@a08bb274759a1cc10b67545b339fae231b5134ea`, `Tests/Fixtures/mounting-plate.scad` | Generated artwork: the plan's canonical fixture rendered unchanged with upstream OpenSCAD 2026.11-RC0 headless; no Scadretto app UI exists yet, and the caption says so |
+| Files | Content and method |
+|---|---|
+| charms.png | Upstream Impression picker screenshot and sample Unicode character proof |
+| neutrodyne.png | Upstream M10 desktop Feeds test snapshot with generic episodes |
+| pageworn.png, pageworn-library.png | Upstream Android emulator player and library, using demo books |
+| earnest.png, foldover.png, toolchord.png | Current web front page with sample articles, demo sync comparison, and upstream Synthwave snapshot |
+| klabautermann.png, poltergeist.png | Upstream container panel test and comparison of invented text files |
+| scadretto.png, glims.png | Native document windows opened with the bundled Mounting Plate example and an invented Evening Lake image |
+| logbop.png, spotlight-be-gone.png, uninstall.png | Actual Mac app views with an invented file log, simulated CPU readings and a sample app inventory |
+| rrsr.png, roadstorm.png | Own game viewports via the public Godot capture harnesses and computer drivers |
+| quadricochet.png, megacars.png, graphire-tablet.png | Upstream practice mode, split-screen play and Mouse settings screenshots |
+
+Shutterweave is a design-only project and has no app UI to capture. The audit
+also compared retained upstream files where available and checked the source
+revisions of earlier captures. Older synthetic views with subsequent UI changes,
+including Copywraith, Coreography, GitEnough, Invoque, Jetty, LLimit, Shortking,
+Sweetbriar, TopDrawer and Zap, still carry their original capture revisions.
+Their latest interfaces have not been recaptured.
 
 ## Native and refreshed captures, 2026-10-28
 
@@ -85,7 +88,6 @@ under the Unlicense. Credits and source-license notices ship in
 | bootcaptain.png | `BootCaptain@1fd84a9` | Six invented startup items; no scan |
 | claude-replicant.png | `Claude-Replicant@262f31c` | Four invented profiles and fake processes/bundles; no accounts |
 | coreography.png | `Coreography@bc5d6d1` | Injected CPU/memory time series; no host telemetry |
-| foldover.png | `Foldover@8c6885f` | Official UI-tour fixture artifact; app-window crop only |
 | gans.png | `Gans@f7ca420` | Invented services and RFC public test-secret codes |
 | invoque.png | `Invoque@b2f649b` | Inert application/command result fixtures in the real panel |
 | jetty.png | `Jetty@0afc765` | Appearance controls with factory defaults; no Dock controller |
@@ -227,9 +229,7 @@ app pixels were not edited. These existing captures are retained.
 | eko.png | `Eko@8031ee8` | Android companion's Compose UI rendered by Robolectric; two sample paired Macs |
 | gitenough.png, gitenough-changes.png | `GitEnough@c0e079f` | Linux GTK 4 port under Xvfb; demo repository |
 | kirsch.png | `Kirsch@8db0bbe` | Review screen rendered by Robolectric; synthetic landscape print as the scan |
-| neutrodyne.png | `Neutrodyne@babd24b` | Desktop app under Xvfb; six invented podcasts served locally, subscribed by OPML import |
 | pararena2.png | `Pararena2@eb3b932` | SDL3 port under Xvfb; computer against computer |
 | planchette.png | `Hauntware@814e102` | Flutter widget test of the app root; sample Compose file |
-| poltergeist.png | `Hauntware@814e102` | Flutter widget test of the app root; fake remote file system |
 | qrat.png | https://qrat.love | Live site in Chromium after Surprise me, page margins cropped |
 | spots.png | `Spots@1f62b6c` | Home screen rendered by Robolectric; demo drive switched on, cue colour set darker |

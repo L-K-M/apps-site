@@ -37,8 +37,10 @@ npm run preview
 
 Open <http://127.0.0.1:4173>. The generated site is in `dist/`.
 
-The starter catalogue contains 85 apps, covering the public L-K-M app repositories
+The starter catalogue contains 95 apps, covering the public L-K-M app repositories
 and standalone entries. [Repository audit](docs/catalogue-inventory.md).
+The directory initially hides experimental apps. Select **All stages** or
+**Experimental** in the Maturity filter to see them.
 Maturity includes author-stated ratings and documented best-effort estimates. Edit
 `catalogue/*.json` to assess them or change the selection. Screenshot snapshots are
 credited in [`catalogue/assets/README.md`](catalogue/assets/README.md).

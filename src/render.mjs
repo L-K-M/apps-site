@@ -123,7 +123,7 @@ function renderHome(config, apps) {
       <input type="search" name="q" aria-label="Search apps" placeholder="Search apps" autocomplete="off">
       <select name="category" aria-label="Category">${options(categories.map((category) => [category, category]), 'All categories')}</select>
       <select name="platform" aria-label="Platform">${options(platforms, 'All platforms')}</select>
-      <select name="maturity" aria-label="Maturity">${options([...Object.entries(MATURITY), [UNRATED_MATURITY, 'Not assessed']], 'All stages')}</select>
+      <select name="maturity" aria-label="Maturity">${options([['all', 'All stages'], ...Object.entries(MATURITY), [UNRATED_MATURITY, 'Not assessed']], 'Hide experimental')}</select>
       <button type="reset">Clear</button>
     </form>
     <p class="result-count" data-result-count role="status" aria-live="polite">${apps.length} ${apps.length === 1 ? 'app' : 'apps'}</p>

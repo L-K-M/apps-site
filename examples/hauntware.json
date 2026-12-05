@@ -35,6 +35,17 @@
       "path": "planchette/app/planchette_app",
       "tags": ["Hauntware", "text editor"],
       "links": { "source": "https://github.com/L-K-M/Hauntware/tree/main/planchette", "download": "https://github.com/L-K-M/Hauntware/releases/latest", "docs": "https://github.com/L-K-M/Hauntware/blob/main/planchette/README.md" }
+    },
+    {
+      "id": "klabautermann", "name": "Klabautermann",
+      "status": "visible",
+      "maturity": "experimental",
+      "maturityNote": "The Hauntware project publishes preview builds while v1 verification is in progress.",
+      "summary": "Monitor servers and manage Docker over SSH.",
+      "category": "Networking",
+      "path": "klabautermann/app/klabautermann_app",
+      "tags": ["Hauntware", "Docker", "SSH"],
+      "links": { "source": "https://github.com/L-K-M/Hauntware/tree/main/klabautermann", "download": "https://github.com/L-K-M/Hauntware/releases/latest", "docs": "https://github.com/L-K-M/Hauntware/blob/main/klabautermann/docs/INSTALL.md" }
     }
   ]
 }

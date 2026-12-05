@@ -131,13 +131,13 @@
       "id": "foldover", "name": "Foldover",
       "status": "visible",
       "maturity": "experimental",
-      "maturityNote": "Assessed by its author; a beta is in preparation. Back up data before syncing it.",
+      "maturityNote": "Assessed by its author as experimental while a beta is in preparation. A development build is available. Back up data before syncing it.",
       "summary": "Sync folders between Mac disks, NAS shares, SFTP servers and other Macs, previewing every change first.",
       "description": "Replaced and deleted files go to an archive, conflicts wait for you, and syncs can be undone. Other Macs pair with a code and sync encrypted over the LAN. A background agent keeps syncing with the window closed, and a command-line tool is included. No cloud or account. Requires macOS 27 on Apple silicon.",
       "category": "Utilities", "platforms": ["macos"], "tags": ["sync", "backup", "NAS", "SFTP", "CLI"],
       "icon": { "src": "assets/foldover-icon.png", "alt": "Foldover icon" },
       "screenshots": [{ "src": "assets/foldover.png", "alt": "Foldover previewing synthetic folder changes and conflicts beside its pair list and inspector", "caption": "Sample folders and sync changes." }],
-      "links": { "source": "https://github.com/L-K-M/Foldover" }
+      "links": { "source": "https://github.com/L-K-M/Foldover", "download": "https://github.com/L-K-M/Foldover/releases/latest" }
     },
     {
       "id": "gans", "name": "Gans",
@@ -232,13 +232,13 @@
       "id": "neutrodyne", "name": "Neutrodyne",
       "status": "visible",
       "maturity": "experimental",
-      "maturityNote": "Estimated: implementation is in progress, nothing is released yet, and device and desktop checks are still open.",
-      "summary": "A podcast player in development for Android and the desktop that sorts podcasts and YouTube channels into groups, each with its own feed.",
-      "description": "Each group, such as news or fiction, is its own newest-first episode feed. Planned features include streaming and downloads, OPML import and export, and an optional self-hosted server that keeps subscriptions and listening state in step across devices. The apps poll feeds themselves, with no account or tracking. Nothing is released yet.",
+      "maturityNote": "Estimated: Android and desktop builds and an optional sync server are in development. No public release is available.",
+      "summary": "Organize podcasts and YouTube channels into group feeds on Android and desktop.",
+      "description": "Each group has its own newest-first episode feed. The app supports OPML imports, playback queues and downloads. An optional self-hosted server keeps subscriptions, groups and listening progress in sync and refreshes feeds while the apps are closed.",
       "category": "Music", "platforms": ["android", "windows", "macos", "linux"], "tags": ["podcasts", "YouTube", "OPML", "sync", "self-hosted"],
       "icon": { "src": "assets/neutrodyne-icon.png", "alt": "Neutrodyne icon" },
-      "screenshots": [{ "src": "assets/neutrodyne.png", "alt": "Neutrodyne on Linux with Tech, News and Fiction group tabs above a day-grouped list of podcast episodes" }],
-      "links": { "source": "https://github.com/L-K-M/Neutrodyne" }
+      "screenshots": [{"src": "assets/neutrodyne.png", "alt": "Neutrodyne desktop Feeds screen with episode rows, filters and playback controls", "caption": "Desktop interface test capture with sample episodes."}],
+      "links": {"source": "https://github.com/L-K-M/Neutrodyne", "docs": "https://github.com/L-K-M/Neutrodyne/blob/main/docs/PLAN.md"}
     },
     {
       "id": "opencode-quota-widget", "name": "OpenCodeQuota Widget",
