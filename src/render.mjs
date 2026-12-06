@@ -132,7 +132,7 @@ function renderHome(config, apps) {
   const categories = [...new Set(apps.map((app) => app.category))].sort((a, b) => a.localeCompare(b, 'en'));
   const platforms = Object.entries(PLATFORMS).filter(([id]) => apps.some((app) => app.platforms.includes(id)));
   const content = `<header class="site-header">
-    <h1 class="wordmark">${escapeHtml(config.title)}</h1>
+    <h1 class="wordmark"><a href="./">${escapeHtml(config.title)}</a></h1>
     <div class="ornament" aria-hidden="true"><span></span></div>
   </header>
   <main id="main" class="directory-main" aria-label="App directory">

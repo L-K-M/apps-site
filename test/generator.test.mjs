@@ -98,7 +98,7 @@ test('builds a monorepo and a repo-less web app with portable media and links', 
   assert.ok(cleanDetail.includes('href="../assets/style.css"'));
   assert.ok(cleanDetail.includes('src="../assets/media/'));
   const home = await readFile(join(output, 'index.html'), 'utf8');
-  assert.match(home, /<h1 class="wordmark">Test Directory<\/h1>/);
+  assert.ok(home.includes('<h1 class="wordmark"><a href="./">Test Directory</a></h1>'));
   assert.equal(home.split('href="apps/desktop"').length - 1, 2);
   // The carnival decorates only the directory and stays hidden until its script runs.
   assert.match(home, /<aside class="carnival" data-carnival aria-label="Carnival" hidden>/);
