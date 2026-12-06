@@ -76,7 +76,7 @@
       "summary": "Listen to audiobooks from your own Audiobookshelf server on Android.",
       "description": "Browse your library, download books for offline listening and use chapter navigation, a sleep timer and playback speed controls. The app remembers per-book progress and offers a home-screen listening widget. Requires Android 12 (API 31) or later.",
       "category": "Reading", "platforms": ["android"], "tags": ["audiobooks", "Audiobookshelf", "self-hosted", "offline", "player"],
-      "screenshots": [{"src": "assets/pageworn.png", "alt": "Pageworn player with The Lighthouse Keeper’s Almanac of Small Weathers, chapter progress and playback controls", "caption": "The player on an Android emulator with the project’s demo library."}, {"src": "assets/pageworn-library.png", "alt": "Pageworn library showing sample audiobooks, download status and the mini-player", "caption": "Demo library on an Android emulator."}],
+      "screenshots": [{"src": "assets/pageworn.png", "alt": "Pageworn’s Downloaded shelf and The Night Orchard player side by side, with chapter progress and playback controls", "caption": "Downloaded audiobooks and the full player on Android, with fictional demo books."}],
       "links": { "source": "https://github.com/L-K-M/Pageworn", "docs": "https://github.com/L-K-M/Pageworn/blob/main/docs/README.md" }
     },
     {

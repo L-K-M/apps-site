@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Show Pageworn’s updated Downloaded shelf and player in the catalogue.
+
 - Apply the default maturity filter before JavaScript loads and use BangniDraw's platform-specific ratings when filtering.
 - Draw carnival tickets from apps that match the current filters.
 - Update author-assigned app ratings and show BangniDraw on Android and Neutrodyne's playback interface.

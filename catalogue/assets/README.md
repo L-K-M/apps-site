@@ -64,7 +64,7 @@ exact source revisions, sample content and file hashes. Attribution is in
 | Files | Content and method |
 |---|---|
 | charms.png | Upstream Impression picker screenshot and sample Unicode character proof |
-| pageworn.png, pageworn-library.png | Upstream Android emulator player and library, using demo books |
+| pageworn.png | Upstream README image showing the Downloaded shelf and full Android player side by side with fictional demo books |
 | earnest.png, foldover.png, toolchord.png | Current web front page with sample articles, demo sync comparison, and upstream Synthwave snapshot |
 | klabautermann.png, poltergeist.png | Upstream container panel test and comparison of invented text files |
 | scadretto.png, glims.png | Native document windows opened with the bundled Mounting Plate example and an invented Evening Lake image |
