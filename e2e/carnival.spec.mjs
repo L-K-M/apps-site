@@ -8,6 +8,7 @@ const CLUSTER_RADIUS = 4;
 const SETTLE_MS = 1000; // before the gargoyle's first visit, so nothing covers the band
 const FRAME_MS = 500;
 const FLEE_MS = 2500;
+const REBUILD_MS = 2000;
 const GARGOYLE_ARRIVAL_MS = 4000;
 const GARGOYLE_DART_MS = 3000;
 const GARGOYLE_RETURN_MS = 16000;
@@ -108,6 +109,47 @@ async function openCarnival(page) {
   await page.clock.runFor(SETTLE_MS);
   return errors;
 }
+
+async function pokeScenery(page, button, testInfo) {
+  const box = await button.boundingBox();
+  await poke(page, { clientX: box.x + box.width / 2, clientY: box.y + box.height / 3 }, testInfo);
+}
+
+function towerPixel(page) {
+  return page.locator('.carnival-scene').evaluate((canvas) => {
+    // The tower wall, clear of any bats or monsters.
+    const x = Math.floor(canvas.width / 2) - 19;
+    return [...canvas.getContext('2d').getImageData(x, 46, 1, 1).data];
+  });
+}
+
+test('scenery clicks burst the house and boost the carousel', async ({ page }, testInfo) => {
+  const errors = await openCarnival(page);
+  const band = page.getByRole('complementary', { name: 'Carnival' });
+  const house = band.getByRole('button', { name: 'Blow up the haunted house' });
+  const carousel = band.getByRole('button', { name: 'Speed up the carousel' });
+  const status = band.getByRole('status');
+  const tower = await towerPixel(page);
+
+  await pokeScenery(page, house, testInfo);
+  await expect(status).toHaveText('The haunted house bursts into rubble.');
+  expect(await towerPixel(page)).not.toEqual(tower);
+  await page.clock.runFor(REBUILD_MS);
+  await expect(status).toHaveText('The haunted house rebuilds.');
+  expect(await towerPixel(page)).toEqual(tower);
+
+  await pokeScenery(page, carousel, testInfo);
+  await expect(status).toHaveText('The carousel speeds up.');
+  await expect(band.getByRole('dialog')).toHaveCount(0);
+
+  await band.getByRole('button', { name: 'Pause carnival' }).click();
+  await expect(house).toBeDisabled();
+  await expect(carousel).toBeDisabled();
+  const frozen = await bandFrame(page);
+  await page.clock.runFor(FRAME_MS);
+  expect(await bandFrame(page)).toBe(frozen);
+  expect(errors).toEqual([]);
+});
 
 test('a scared monster runs off and drops a ticket to an app', async ({ page }, testInfo) => {
   const errors = await openCarnival(page);
@@ -292,6 +334,28 @@ test('pausing freezes the carnival, sends the gargoyle away and survives a reloa
 
 test.describe('with reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
+
+  test('the lamppost works by tap or keyboard with the animations disabled', async ({ page }, testInfo) => {
+    await openCarnival(page);
+    const band = page.getByRole('complementary', { name: 'Carnival' });
+    const lamp = band.getByRole('button', { name: 'Lamppost light' });
+    await expect(band.getByRole('button', { name: 'Blow up the haunted house' })).toBeDisabled();
+    await expect(band.getByRole('button', { name: 'Speed up the carousel' })).toBeDisabled();
+    await expect(lamp).toHaveAttribute('aria-pressed', 'true');
+    const lit = await bandFrame(page);
+
+    await pokeScenery(page, lamp, testInfo);
+    await expect(lamp).toHaveAttribute('aria-pressed', 'false');
+    const dark = await bandFrame(page);
+    expect(dark).not.toBe(lit);
+    await page.clock.runFor(FRAME_MS);
+    expect(await bandFrame(page)).toBe(dark);
+
+    await lamp.focus();
+    await page.keyboard.press('Enter');
+    await expect(lamp).toHaveAttribute('aria-pressed', 'true');
+    expect(await bandFrame(page)).toBe(lit);
+  });
 
   test('the carnival stands still and scared monsters return when the ticket closes', async ({ page }, testInfo) => {
     const errors = await openCarnival(page);
