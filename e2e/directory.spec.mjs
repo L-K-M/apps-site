@@ -172,6 +172,21 @@ test('combines search, category, platform and maturity; clears zero results', as
   await expect(page.getByRole('searchbox')).toBeFocused();
 });
 
+test('returns to the default directory filters from the title link', async ({ page }) => {
+  await page.goto('./?q=Mirio&category=Games&platform=web&maturity=all');
+  await expect(page.getByRole('heading', { name: 'Mirio', exact: true })).toBeVisible();
+
+  await page.getByRole('link', { name: 'Cabinet of Curiosities', exact: true }).click();
+
+  await expect(page).toHaveURL(/\/catalogue\/$/);
+  await expect(page.getByRole('searchbox', { name: 'Search apps' })).toHaveValue('');
+  await expect(page.getByRole('combobox', { name: 'Category', exact: true })).toHaveValue('');
+  await expect(page.getByRole('combobox', { name: 'Platform', exact: true })).toHaveValue('');
+  await expect(page.getByRole('combobox', { name: 'Maturity', exact: true })).toHaveValue('');
+  await expect(page.locator('[data-app][data-maturity=experimental]:visible')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Dwindle', exact: true })).toBeVisible();
+});
+
 test('credits original projects on app cards and detail pages', async ({ page }) => {
   await page.goto('./?maturity=all');
   const card = (name) => page.locator('[data-app]').filter({ has: page.getByRole('heading', { name, exact: true }) });

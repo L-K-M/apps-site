@@ -59,6 +59,7 @@ img { display: block; max-width: 100%; }
 .page { width: min(1280px, calc(100% - 64px)); margin-inline: auto; padding-block: 1.5rem; }
 .site-header { margin-bottom: 1.75rem; text-align: center; }
 .wordmark { font-family: var(--wordmark-font); font-weight: 400; font-size: clamp(1.75rem, 3.5vw, 2.75rem); line-height: 1.1; letter-spacing: 0.02em; }
+.wordmark a { text-decoration: none; }
 
 /* Diamond-tipped rule beneath the wordmark, drawn in CSS. */
 .ornament { display: flex; align-items: center; gap: 1rem; margin-top: 0.9rem; }
