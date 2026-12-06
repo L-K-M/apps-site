@@ -317,9 +317,9 @@
       "kind": "synthetic-capture"
     },
     "assets/pageworn.png": {
-      "sha256": "aa86b48c7fef874b3416b96b5c466c84f516625cd65642868bcf077dae6d2324",
-      "source": "Pageworn@67e696195e18884688ddcdeb0ac2e0caefb8beb8 docs/evidence/design-player-115-api37.png.",
-      "syntheticData": "Upstream emulator evidence showing the invented Lighthouse Keeper’s Almanac of Small Weathers from the project’s demo art and library. No account, service endpoint or credential is visible.",
+      "sha256": "5663528b770082bafd233a764eb8282d5309c40f7f461fafeff1ca637c680473",
+      "source": "Pageworn@9c78cc4a2bd897bdf3cfc4d80fcc5607890407fa docs/readme-screens.png.",
+      "syntheticData": "Unchanged upstream README image with two Android API 37 emulator captures. The Downloaded shelf and the full player show fictional demo books. No account, service endpoint or credential is visible.",
       "kind": "verified-upstream-fixture"
     },
     "assets/scadretto.png": {
@@ -327,12 +327,6 @@
       "source": "Scadretto@162d87cf9ede8f105c8092c2991c14042f2779c0 native editor with pinned OpenSCAD worker and bundled Tests/Fixtures/mounting-plate.scad.",
       "syntheticData": "Built the current app with a temporary bundle identity. A capture-only launch hook opened the built-in Mounting Plate example, waited for the worker render and captured only that window using ScreenCaptureKit’s current-process API. No other document, window or desktop is visible.",
       "kind": "synthetic-capture"
-    },
-    "assets/pageworn-library.png": {
-      "sha256": "3d372895a410967208315c5ef099df8aadfb287a208c0bb8be8e6e606d60657c",
-      "source": "Pageworn@67e696195e18884688ddcdeb0ac2e0caefb8beb8 docs/evidence/design-library-115-api37.png.",
-      "syntheticData": "Upstream emulator evidence showing the debug demo books, cover artwork, a sample connection state and mini-player. No service endpoint or account is visible.",
-      "kind": "verified-upstream-fixture"
     },
     "assets/logbop.png": {
       "sha256": "c0505ba38739e9cc4972074aa43344568c6bb2d1cef87efa38e8111011eda14b",
