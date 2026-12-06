@@ -39,6 +39,16 @@
         "name": { "$ref": "#/definitions/text" },
         "summary": { "type": "string", "minLength": 1, "maxLength": 240, "pattern": "\\S" },
         "description": { "$ref": "#/definitions/text" },
+        "origin": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "name"],
+          "properties": {
+            "type": { "enum": ["fork", "rebuild", "mirror", "frontend"] },
+            "name": { "$ref": "#/definitions/text" },
+            "url": { "type": "string", "format": "web-url" }
+          }
+        },
         "category": { "$ref": "#/definitions/text" },
         "path": { "type": "string", "minLength": 1 },
         "maturity": { "$ref": "#/definitions/maturity" },

@@ -37,6 +37,7 @@
     },
     {
       "id": "glims", "name": "Glims",
+      "origin": { "type": "frontend", "name": "GIMP", "url": "https://www.gimp.org/" },
       "status": "visible",
       "maturity": "experimental",
       "maturityNote": "Estimated: native image editing, saving and export are implemented, but source provenance and bundle qualification still block public distribution; nothing is released.",
@@ -81,6 +82,7 @@
     },
     {
       "id": "scadretto", "name": "Scadretto",
+      "origin": { "type": "frontend", "name": "OpenSCAD", "url": "https://openscad.org/" },
       "status": "visible",
       "maturity": "usable",
       "maturityNote": "Author assessment. Live OpenSCAD previews and source editing work in development builds. Public distribution verification is in progress.",
@@ -191,6 +193,7 @@
     {
       "id": "graphire-tablet",
       "name": "Graphire Tablet",
+      "origin": { "type": "fork", "name": "Walter Tengler’s Graphire Tablet driver", "url": "https://github.com/portwally/graphire-tablet" },
       "status": "visible",
       "maturity": "usable",
       "maturityNote": "Estimated: the fork has been tested with the original Graphire on Apple silicon and is available from source.",
@@ -205,6 +208,7 @@
     {
       "id": "megacars",
       "name": "Megacars",
+      "origin": { "type": "fork", "name": "Fredrik Idréus’s Megacars", "url": "https://github.com/Fidreus/megacars" },
       "status": "visible",
       "maturity": "usable",
       "maturityNote": "Estimated: the upstream browser game is playable, and the fork documents source builds for desktop and Android.",

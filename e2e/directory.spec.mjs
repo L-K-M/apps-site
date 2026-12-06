@@ -172,6 +172,22 @@ test('combines search, category, platform and maturity; clears zero results', as
   await expect(page.getByRole('searchbox')).toBeFocused();
 });
 
+test('credits original projects on app cards and detail pages', async ({ page }) => {
+  await page.goto('./?maturity=all');
+  const card = (name) => page.locator('[data-app]').filter({ has: page.getByRole('heading', { name, exact: true }) });
+  await expect(card('RelayBar Scion').getByText('Fork of lx2026/RelayBar', { exact: true })).toBeVisible();
+  await expect(card('Meltorama 2000').getByText("Rebuild of Kai's Power GOO", { exact: true })).toBeVisible();
+  await expect(card('Hoarder (mirror)').getByText('Mirror of Karakeep (formerly Hoarder)', { exact: true })).toBeVisible();
+  await expect(card('Glims').getByText('New interface for GIMP', { exact: true })).toBeVisible();
+  await expect(card('Bookfeed.io').locator('.app-origin')).toHaveCount(0);
+
+  await page.getByRole('searchbox', { name: 'Search apps' }).fill('DragThing');
+  await expect(card('TopDrawer').getByText('Rebuild of DragThing', { exact: true })).toBeVisible();
+  await card('TopDrawer').getByRole('link', { name: 'TopDrawer', exact: true }).click();
+  await expect(page.locator('.detail-heading .app-origin')).toHaveText('Rebuild of DragThing');
+  await expect(page.getByRole('link', { name: 'DragThing', exact: true })).toHaveAttribute('href', 'https://www.dragthing.com/');
+});
+
 test('finds all four Hauntware apps and browser/watch targets', async ({ page }) => {
   await page.goto('./?q=Hauntware&maturity=all');
   await expect(page.locator('[data-app]:visible')).toHaveCount(4);

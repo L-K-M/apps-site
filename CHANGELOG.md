@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Credit original projects on cards and detail pages for forks, rebuilds, mirrors and replacement interfaces.
+
 - Show Pageworn’s updated Downloaded shelf and player in the catalogue.
 
 - Apply the default maturity filter before JavaScript loads and use BangniDraw's platform-specific ratings when filtering.

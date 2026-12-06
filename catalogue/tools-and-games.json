@@ -27,6 +27,7 @@
     },
     {
       "id": "game-and-pebble", "name": "Game & Pebble",
+      "origin": { "type": "rebuild", "name": "classic arcade games" },
       "status": "visible",
       "maturity": "experimental",
       "maturityNote": "Author assessment. Installing from source requires the Pebble SDK.",
@@ -38,6 +39,7 @@
     },
     {
       "id": "hoarder", "name": "Hoarder (mirror)",
+      "origin": { "type": "mirror", "name": "Karakeep (formerly Hoarder)", "url": "https://github.com/karakeep-app/karakeep" },
       "status": "hidden",
       "maturity": "usable",
       "maturityNote": "Estimated: upstream bookmarking and mobile workflows are substantial, but development is active and this mirror has no independent packaging.",
@@ -48,6 +50,7 @@
     },
     {
       "id": "ia-get", "name": "ia-get",
+      "origin": { "type": "fork", "name": "wimpysworld/ia-get", "url": "https://github.com/wimpysworld/ia-get" },
       "status": "hidden",
       "maturity": "usable",
       "maturityNote": "Estimated: downloading and authenticated-item access are implemented; the fork's installation path is build-from-source.",
@@ -90,6 +93,7 @@
     },
     {
       "id": "karakeep-pipette", "name": "Hoarder's Pipette (mirror)",
+      "origin": { "type": "mirror", "name": "DanSnow/hoarder-pipette", "url": "https://github.com/DanSnow/hoarder-pipette" },
       "status": "hidden",
       "maturity": "usable",
       "maturityNote": "Estimated: upstream search integration and browser installation are established; this mirror has no separately maintained build.",
@@ -121,6 +125,7 @@
     },
     {
       "id": "opencode-mystatus", "name": "opencode-mystatus",
+      "origin": { "type": "fork", "name": "vbgate/opencode-mystatus", "url": "https://github.com/vbgate/opencode-mystatus" },
       "status": "hidden",
       "maturity": "usable",
       "maturityNote": "Estimated: quota checks and the terminal watch dashboard have documented run paths; installation and provider configuration are manual.",
@@ -132,6 +137,7 @@
     },
     {
       "id": "pararena2", "name": "Pararena 2",
+      "origin": { "type": "fork", "name": "John Calhoun’s Pararena 2", "url": "https://github.com/softdorothy/Pararena2" },
       "status": "visible",
       "maturity": "usable",
       "maturityNote": "Estimated: the original game and multiplayer modes run through a packaged modern port; port-specific compatibility is still developing.",
@@ -153,6 +159,7 @@
     },
     {
       "id": "relaybar-scion", "name": "RelayBar Scion",
+      "origin": { "type": "fork", "name": "lx2026/RelayBar", "url": "https://github.com/lx2026/RelayBar" },
       "status": "visible",
       "maturity": "polished",
       "maturityNote": "Author assessment. Supports forwarding profiles and remote-file access.",
@@ -175,6 +182,7 @@
     },
     {
       "id": "scratch", "name": "Scratch",
+      "origin": { "type": "fork", "name": "erictli/scratch", "url": "https://github.com/erictli/scratch" },
       "status": "hidden",
       "maturity": "usable",
       "maturityNote": "Estimated: editing, local storage and note navigation inherit substantial upstream functionality; fork-specific builds require source setup.",
@@ -187,6 +195,7 @@
     },
     {
       "id": "shiori-web-ext", "name": "Shiori Web Extension (mirror)",
+      "origin": { "type": "mirror", "name": "go-shiori/shiori-web-ext", "url": "https://github.com/go-shiori/shiori-web-ext" },
       "status": "hidden",
       "maturity": "usable",
       "maturityNote": "Estimated: upstream bookmark management is described as usable beta software; browser and server-version compatibility are constrained.",
@@ -209,6 +218,7 @@
     },
     {
       "id": "starling", "name": "Starling",
+      "origin": { "type": "fork", "name": "DrUm78’s FunKey OS", "url": "https://github.com/DrUm78/FunKey-OS" },
       "status": "hidden",
       "summary": "A FunKey OS fork for the Anbernic RG Nano with a cross-system favourites launcher.",
       "description": "Adds a favourites list to the handheld's game launcher while retaining the stock FunKey OS emulator setup. Firmware and complete SD-card images target the RG Nano specifically.",

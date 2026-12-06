@@ -4,6 +4,7 @@
   "apps": [
     {
       "id": "alan", "name": "Alan",
+      "origin": { "type": "fork", "name": "tylerhall/Alan", "url": "https://github.com/tylerhall/Alan" },
       "status": "visible",
       "maturity": "polished",
       "maturityNote": "Estimated: refined focus controls, multi-display handling and maintained Mac packaging.",
@@ -72,6 +73,7 @@
     },
     {
       "id": "claude-replicant", "name": "Claude Replicant",
+      "origin": { "type": "fork", "name": "swissgrammie/claude-many", "url": "https://github.com/swissgrammie/claude-many" },
       "status": "visible",
       "maturity": "polished",
       "maturityNote": "Author assessment. Profiles keep their logins separate. Claude Desktop support depends on an undocumented launch switch.",
@@ -343,6 +345,7 @@
     },
     {
       "id": "spots", "name": "Spots",
+      "origin": { "type": "rebuild", "name": "Apple’s Vehicle Motion Cues", "url": "https://support.apple.com/guide/iphone/iph55564cb22/ios" },
       "status": "visible",
       "summary": "Show sensor-driven motion cues at the screen edges on Android.",
       "description": "An on-device overlay whose dots follow vehicle motion, inspired by Vehicle Motion Cues. It uses the phone's motion sensors and has off, on and automatic modes.",
