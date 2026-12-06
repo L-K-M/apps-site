@@ -509,16 +509,19 @@
   };
 
   // ── Scenery ───────────────────────────────────────────────────────────────
-  // Offsets from the band's centre, so phones see the haunted house and wide
-  // screens see more of the fair.
+  // Offsets from the band's centre. On narrow screens the carousel moves
+  // beside the house and the lamp stands between the house and booth.
 
   const SITE = {
     carousel: -232, tent: -128, booth: -64, house: 0, lamp: 46, wheel: 104,
     graves: 166, striker: 222, smallTent: 286,
   };
+  const NARROW_SITE = { carousel: 58, lamp: -33, wheel: 116 };
   const OUTSKIRT_START = 330; // trees and pumpkins repeat beyond the rides
   const OUTSKIRT_SPACING = 42;
   const HOUSE = { left: -24, door: 2 }; // offsets from SITE.house
+  const HOUSE_BURST_SECONDS = 1.6;
+  const CAROUSEL_BOOST = { seconds: 5, easeOut: 1.5, extraSpeed: 2.2 };
   const doorLeft = (x) => x + HOUSE.door - 3;
   const Door = Object.freeze({ SHUT: 'shut', OPEN: 'open' });
   // The high striker: pole height in band pixels, and the share of it a puck
@@ -658,6 +661,28 @@
     surface.rect(doorX + 1, base - 13, 4, 1, 'k');
   }
 
+  function houseBurst(surface, x, age) {
+    const colours = ['k', 'm', 'r', 'a'];
+    for (let piece = 0; piece < 20; piece += 1) {
+      const debrisX = x + (piece * 17) % 35 - 17 + (piece % 7 - 3) * 16 * age;
+      const debrisY = HORIZON - 14 - (piece * 11) % 29 - (28 + piece % 4 * 12) * age + 100 * age * age;
+      if (debrisY >= HORIZON - 2) continue;
+      surface.rect(debrisX, debrisY, 2 + piece % 3, 2, colours[piece % colours.length]);
+    }
+
+    for (let brick = 0; brick < 13; brick += 1) {
+      const brickX = x + (brick * 17) % 43 - 21;
+      surface.rect(brickX, HORIZON - 2 - (brick * 3) % 7, 3 + brick % 3, 2, brick % 3 ? 'm' : 'k');
+    }
+
+    // Dust spreads close to the ground and clears before the house returns.
+    if (age >= 0.85) return;
+    for (let puff = -2; puff <= 2; puff += 1) {
+      const radius = Math.round(4 + 9 * age - Math.abs(puff));
+      surface.disc(Math.round(x + puff * (7 + age * 21)), Math.round(HORIZON - 12 - age * 17 - (2 - Math.abs(puff)) * 4), radius, 'l');
+    }
+  }
+
   function ferrisWheel(surface, x, time) {
     const hub = { x, y: HORIZON - 36 };
     const radius = 28;
@@ -724,10 +749,14 @@
     surface.put(x + 1, HORIZON - 10 + nod, 'k');
   }
 
-  function lamp(surface, x, time) {
+  function lamp(surface, x, lit) {
     surface.rect(x, HORIZON - 24, 1, 24, 'k');
     surface.rect(x - 2, HORIZON - 28, 5, 4, 'k');
-    surface.rect(x - 1, HORIZON - 27, 3, 2, flicker(time, 9) > 0.2 ? 'a' : 'k');
+    if (lit) {
+      surface.rect(x - 1, HORIZON - 27, 3, 2, 'a');
+      surface.put(x - 4, HORIZON - 25, 'a');
+      surface.put(x + 4, HORIZON - 25, 'a');
+    }
     surface.rect(x - 2, HORIZON, 5, 1, 'k');
   }
 
@@ -812,20 +841,20 @@
     stripedTent(surface, centre + SITE.smallTent, HORIZON, 32, 10, 14);
     booth(surface, centre + SITE.booth);
     graveyard(surface, centre + SITE.graves);
-    house(surface, centre + SITE.house);
     surface.stand(ART.pumpkin, centre + SITE.house + 28, HORIZON + 1);
     surface.stand(ART.pumpkin, centre + SITE.booth + 14, HORIZON + 1);
   }
 
-  function paintLively(surface, centre, time, door, swing) {
-    carousel(surface, centre + SITE.carousel, time);
+  function paintLively(surface, centre, { time, door, swing, carouselX, carouselTime, lampX, lampLit, wheelX, burstAge }) {
     pennant(surface, centre + SITE.tent, HORIZON - 42, time);
     pennant(surface, centre + SITE.smallTent, HORIZON - 30, time + 0.5);
     boothClerk(surface, centre + SITE.booth, time);
-    houseLights(surface, centre + SITE.house, time, door);
+    if (burstAge < HOUSE_BURST_SECONDS) houseBurst(surface, centre + SITE.house, burstAge);
+    else houseLights(surface, centre + SITE.house, time, door);
     towerBats(surface, centre + SITE.house + HOUSE.left + 6, time);
-    lamp(surface, centre + SITE.lamp, time);
-    ferrisWheel(surface, centre + SITE.wheel, time);
+    lamp(surface, lampX, lampLit);
+    ferrisWheel(surface, wheelX, time);
+    carousel(surface, carouselX, carouselTime);
     graveHand(surface, centre + SITE.graves, time);
     striker(surface, centre + SITE.striker, time, swing);
   }
@@ -1518,6 +1547,11 @@
   const context = canvas.getContext('2d');
   const pauseButton = band.querySelector('[data-carnival-pause]');
   const scareButton = band.querySelector('[data-carnival-scare]');
+  const sceneryStatus = band.querySelector('[data-carnival-scenery-status]');
+  const carouselTarget = { button: band.querySelector('[data-carnival-carousel]'), half: 22, top: HORIZON - 38, activate: boostCarousel };
+  const houseTarget = { button: band.querySelector('[data-carnival-house]'), half: 25, top: HORIZON - 64, activate: burstHouse };
+  const lampTarget = { button: band.querySelector('[data-carnival-lamp]'), half: 6, top: HORIZON - 29, activate: toggleLamp };
+  const sceneryTargets = [houseTarget, carouselTarget, lampTarget];
   const controls = scareButton.parentElement; // wraps to two rows on phones
   const { prizeName, prizeEndpoint, prizeRiddle } = band.dataset;
   const prize = prizeEndpoint ? { name: prizeName, endpoint: prizeEndpoint, riddle: prizeRiddle ?? null } : null;
@@ -1536,8 +1570,14 @@
 
   let surface = null;
   let still = null;
+  let stillWithoutHouse = null;
   let centre = 0;
+  let wheelX = 0;
   let showTime = STILL_TIME;
+  let carouselTime = STILL_TIME;
+  let carouselBoostUntil = -Infinity;
+  let houseBurstAt = -Infinity;
+  let lampLit = true;
   let frameRequest = 0;
   let lastFrame = 0;
   let bandVisible = true;
@@ -1568,6 +1608,25 @@
 
   const animating = () => motion === Motion.FULL && !paused;
 
+  function boostCarousel() {
+    carouselBoostUntil = showTime + CAROUSEL_BOOST.seconds;
+    sceneryStatus.textContent = 'The carousel speeds up.';
+  }
+
+  function burstHouse() {
+    if (showTime - houseBurstAt < HOUSE_BURST_SECONDS) return;
+    houseBurstAt = showTime;
+    sceneryStatus.textContent = 'The haunted house bursts into rubble.';
+    drawBand();
+  }
+
+  function toggleLamp() {
+    lampLit = !lampLit;
+    lampTarget.button.setAttribute('aria-pressed', String(lampLit));
+    sceneryStatus.textContent = lampLit ? 'The lamppost lights up.' : 'The lamppost goes dark.';
+    drawBand();
+  }
+
   function layout() {
     const width = Math.ceil(band.clientWidth / PIXEL);
     if (!width) return false;
@@ -1578,7 +1637,20 @@
     canvas.height = ROWS;
     surface = createSurface(context, width, ROWS, palette);
     centre = Math.floor(width / 2);
+    const carouselFits = centre + SITE.carousel >= carouselTarget.half;
+    carouselTarget.x = centre + (carouselFits ? SITE.carousel : Math.min(NARROW_SITE.carousel, centre - carouselTarget.half));
+    houseTarget.x = centre + SITE.house;
+    lampTarget.x = centre + (carouselFits ? SITE.lamp : NARROW_SITE.lamp);
+    wheelX = centre + (carouselFits ? SITE.wheel : NARROW_SITE.wheel);
+    for (const { button, x, half, top } of sceneryTargets) {
+      button.style.left = `${(x - half) / width * 100}%`;
+      button.style.width = `${half * 2 / width * 100}%`;
+      button.style.top = `${top / ROWS * 100}%`;
+      button.style.height = `${(HORIZON - top) / ROWS * 100}%`;
+    }
     paintStill(surface, centre);
+    stillWithoutHouse = surface.snapshot();
+    house(surface, houseTarget.x);
     still = surface.snapshot();
     crowd.resize(centre, width);
     return true;
@@ -1586,8 +1658,12 @@
 
   function drawBand() {
     if (!surface && !layout()) return;
-    surface.restore(still);
-    paintLively(surface, centre, showTime, crowd.door(), swing);
+    const burstAge = showTime - houseBurstAt;
+    surface.restore(burstAge < HOUSE_BURST_SECONDS ? stillWithoutHouse : still);
+    paintLively(surface, centre, {
+      time: showTime, door: crowd.door(), swing, carouselX: carouselTarget.x,
+      carouselTime, lampX: lampTarget.x, lampLit, wheelX, burstAge,
+    });
     if (motion === Motion.REDUCED) surface.stand(ART.roost[0], centre + SITE.house + HOUSE.left + 29, HORIZON - 51);
     crowd.draw(surface, showTime);
     surface.present();
@@ -1597,6 +1673,12 @@
     const step = lastFrame ? Math.min(MAX_STEP, (now - lastFrame) / 1000) : 0;
     lastFrame = now;
     showTime += step;
+    const boost = Math.min(1, Math.max(0, (carouselBoostUntil - showTime) / CAROUSEL_BOOST.easeOut));
+    carouselTime += step * (1 + boost * CAROUSEL_BOOST.extraSpeed);
+    if (houseBurstAt !== -Infinity && showTime - houseBurstAt >= HOUSE_BURST_SECONDS) {
+      houseBurstAt = -Infinity;
+      sceneryStatus.textContent = 'The haunted house rebuilds.';
+    }
     crowd.update(step, centre + SITE.house + HOUSE.door);
     gargoyle.update(step, showTime);
     if (bandVisible) drawBand();
@@ -1619,15 +1701,12 @@
   function bandPoint(event) {
     const box = canvas.getBoundingClientRect();
     if (!box.width || !box.height) return null;
-    return { x: ((event.clientX - box.left) * canvas.width) / box.width, y: ((event.clientY - box.top) * canvas.height) / box.height, box };
+    return { x: ((event.clientX - box.left) * canvas.width) / box.width, y: ((event.clientY - box.top) * canvas.height) / box.height };
   }
 
-  function monsterAt(event, pointerType) {
-    const point = bandPoint(event);
-    if (!point) return null;
+  function monsterAt(point, pointerType) {
     const slop = pointerType === 'touch' ? HIT_SLOP.touch : HIT_SLOP.mouse;
-    const monster = crowd.hit(point.x, point.y, slop, showTime);
-    return monster && { monster, point };
+    return crowd.hit(point.x, point.y, slop, showTime);
   }
 
   function randomApp() {
@@ -1764,9 +1843,16 @@
     return ATTRACTIONS.some(({ left, right, top }) => point.x >= centre + left && point.x <= centre + right && point.y >= top && point.y <= HORIZON + 1);
   }
 
+  function sceneryAt(point) {
+    return sceneryTargets.find(({ button, x, half, top }) => !button.disabled
+      && Math.abs(point.x - x) <= half && point.y >= top && point.y < HORIZON);
+  }
+
+  for (const { button, activate } of sceneryTargets) button.addEventListener('click', activate);
+
   canvas.addEventListener('pointermove', (event) => {
     const point = bandPoint(event);
-    canvas.toggleAttribute('data-hot', Boolean(monsterAt(event, event.pointerType) || (point && attractionAt(point))));
+    canvas.toggleAttribute('data-hot', Boolean(point && (monsterAt(point, event.pointerType) || attractionAt(point) || sceneryAt(point))));
   });
   canvas.addEventListener('pointerleave', () => canvas.removeAttribute('data-hot'));
   // Scare on click, which a touch scroll cancels, so swiping past a monster
@@ -1787,10 +1873,12 @@
   }
 
   canvas.addEventListener('click', (event) => {
-    const found = monsterAt(event, pointerType);
-    if (found) return scare(found.monster, found.point.x);
     const point = bandPoint(event);
-    if (point && attractionAt(point)) openGame();
+    if (!point) return;
+    const monster = monsterAt(point, pointerType);
+    if (monster) return scare(monster, point.x);
+    if (attractionAt(point)) return openGame();
+    sceneryAt(point)?.activate();
   });
 
   // The monster turns tail on whatever it was walking towards.
@@ -1834,14 +1922,20 @@
   function applyMotion() {
     motion = motionQuery.matches ? Motion.REDUCED : Motion.FULL;
     pauseButton.hidden = motion === Motion.REDUCED;
+    carouselTarget.button.disabled = !animating();
+    houseTarget.button.disabled = !animating();
     stop();
 
     if (motion === Motion.REDUCED) {
       showTime = STILL_TIME;
+      carouselTime = STILL_TIME;
+      carouselBoostUntil = -Infinity;
+      houseBurstAt = -Infinity;
       crowd.settle();
     }
 
     if (animating()) {
+      drawBand();
       gargoyle.wake();
       start();
       return;

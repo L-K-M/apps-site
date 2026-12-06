@@ -16,6 +16,10 @@ const PLATFORM_SPRITE = 'assets/icons/platforms.svg';
 // A configured prize is the only thing the page fetches at run time.
 const carnival = (prize) => `<aside class="carnival" data-carnival aria-label="Carnival"${prize ? prizeData(prize) : ''} hidden>
     <canvas class="carnival-scene" aria-hidden="true"></canvas>
+    <button class="carnival-scenery-button" type="button" data-carnival-carousel aria-label="Speed up the carousel"></button>
+    <button class="carnival-scenery-button" type="button" data-carnival-house aria-label="Blow up the haunted house"></button>
+    <button class="carnival-scenery-button" type="button" data-carnival-lamp aria-label="Lamppost light" aria-pressed="true"></button>
+    <span class="carnival-scenery-status" data-carnival-scenery-status role="status"></span>
     <div class="carnival-controls">
       <button class="carnival-scare" type="button" data-carnival-scare>Scare a monster</button>
       <button class="carnival-pause" type="button" data-carnival-pause>Pause carnival</button>
