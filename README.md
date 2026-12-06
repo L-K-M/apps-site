@@ -122,6 +122,7 @@ entries take precedence over central entries, including their visibility.
 | `status` | `visible` or `hidden`; defaults to `visible` |
 | `name`, `summary`, `category` | Required display text; summary is limited to 240 characters |
 | `description` | Optional plain text; blank lines separate paragraphs |
+| `origin` | Optional credit shown on cards and detail pages. Supply `type` (`fork`, `rebuild`, `mirror`, or `frontend`), the original project's `name`, and an optional `url`. |
 | `maturity` | `experimental`, `usable`, or `polished`; omitted means “Not assessed” |
 | `maturityNote` | Explanation of the supplied maturity assessment |
 | `platformMaturity` | Optional ratings keyed by declared platform. Other platforms use `maturity`. |

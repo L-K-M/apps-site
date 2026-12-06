@@ -129,6 +129,22 @@ test('repo-local metadata overrides central entries while duplicates within a ti
   await assert.rejects(buildSite(config), /Duplicate app id "sample".*duplicate.*native/);
 });
 
+test('exports app origin, escapes the credit and rejects non-web links', async (t) => {
+  const origin = { type: 'fork', name: 'Original <App>', url: 'https://example.org/?a=1&b=2' };
+  const { config, output, root } = await fixture(t, {
+    'catalogue/seed.json': manifest([{ ...APP, origin }]),
+  });
+
+  await buildSite(config);
+  const { apps } = JSON.parse(await readFile(join(output, 'apps.json'), 'utf8'));
+  assert.deepEqual(apps[0].origin, origin);
+  const detail = await readFile(join(output, 'apps/sample.html'), 'utf8');
+  assert.ok(detail.includes('Fork of <a href="https://example.org/?a=1&amp;b=2">Original &lt;App&gt;</a>'));
+
+  await writeFile(join(root, 'catalogue/seed.json'), manifest([{ ...APP, origin: { ...origin, url: 'javascript:alert(1)' } }]));
+  await assert.rejects(buildSite(config), /\/apps\/0\/origin\/url: must match format "web-url"/);
+});
+
 test('visibility defaults to visible and hidden apps leave no public metadata or media', async (t) => {
   const hidden = { ...APP, id: 'hidden-app', name: 'Private fixture app', category: 'Private category', status: 'hidden', path: 'missing/app', platforms: undefined, screenshots: [{ src: 'missing.png', alt: 'Private screen' }] };
   const { config, output } = await fixture(t, {

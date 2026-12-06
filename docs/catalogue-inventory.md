@@ -32,8 +32,10 @@ of those publication choices.
 
 - Include desktop, mobile, browser, watch and command-line apps, self-hosted
   services, firmware and explicitly unfinished app projects.
-- Include functional forks and upstream mirrors, identifying their provenance
-  in descriptions and tags.
+- Include functional forks, upstream mirrors, and rebuilds. Use `origin` to
+  name the original project on each derived app's card and detail page.
+  Use `frontend` for apps that replace an upstream interface and keep its
+  engine. General inspiration and service integrations belong in descriptions.
 - Exclude component libraries, configuration bundles, CI integrations, the
   directory generator itself, and license-only placeholders.
 - Include apps with public websites even without a public source repo.

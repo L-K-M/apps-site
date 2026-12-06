@@ -8,6 +8,7 @@ const MATURITY = {
   polished: 'Polished',
 };
 const UNRATED_MATURITY = 'unrated';
+const ORIGIN_LABELS = { fork: 'Fork of', rebuild: 'Rebuild of', mirror: 'Mirror of', frontend: 'New interface for' };
 const LINK_LABELS = { website: 'Open website', download: 'Downloads', source: 'Source code', docs: 'Documentation' };
 const PLATFORM_SPRITE = 'assets/icons/platforms.svg';
 // Pixel-art band beneath the directory; carnival.js reveals and animates it.
@@ -36,6 +37,14 @@ function maturity(app) {
 
 function appStatus(app) {
   return `<span class="app-status" data-maturity="${escapeHtml(app.maturity ?? UNRATED_MATURITY)}">${escapeHtml(maturity(app))}</span>`;
+}
+
+function appOrigin(origin, { link = false } = {}) {
+  if (!origin) return '';
+
+  const name = escapeHtml(origin.name);
+  const project = link && origin.url ? `<a href="${escapeHtml(origin.url)}">${name}</a>` : name;
+  return `<p class="app-origin">${ORIGIN_LABELS[origin.type]} ${project}</p>`;
 }
 
 function platformIcons(app, prefix = '') {
@@ -103,10 +112,11 @@ function renderApp(app) {
   const href = appPath(app);
   const platformMaturity = app.platformMaturity ? ` data-platform-maturity="${escapeHtml(JSON.stringify(app.platformMaturity))}"` : '';
   const hidden = app.maturity === 'experimental' ? ' hidden' : '';
-  const search = [app.name, app.summary, app.description ?? '', app.category, ...app.tags, ...app.features].join(' ');
+  const origin = app.origin ? `${ORIGIN_LABELS[app.origin.type]} ${app.origin.name}` : '';
+  const search = [app.name, app.summary, app.description ?? '', origin, app.category, ...app.tags, ...app.features].join(' ');
 
   return `<li class="app-card" data-app data-search="${escapeHtml(search)}" data-category="${escapeHtml(app.category)}" data-platforms="${app.platforms.join(' ')}" data-maturity="${app.maturity ?? UNRATED_MATURITY}"${platformMaturity}${hidden}>
-    <div class="card-heading"><h2><a href="${href}">${escapeHtml(app.name)}</a></h2>${appStatus(app)}</div>
+    <div class="card-heading"><h2><a href="${href}">${escapeHtml(app.name)}</a></h2>${appStatus(app)}</div>${appOrigin(app.origin)}
     <p class="app-summary">${escapeHtml(app.summary)}</p>
     <p class="app-meta">${platformIcons(app)}</p>
     ${preview ? `<a class="app-preview" href="${href}" aria-label="View ${escapeHtml(app.name)}"><img src="${escapeHtml(mediaUrl(preview.thumbnail ?? preview.src, ''))}" alt="${escapeHtml(preview.alt)}" loading="lazy" width="260" height="160"></a>` : ''}
@@ -153,7 +163,7 @@ function renderDetail(config, app, prefix) {
 
   const content = `<main id="main" class="app-detail">
     <a class="back-link" href="${prefix}">← All apps</a>
-    <header class="detail-heading"><p class="category-label">${escapeHtml(app.category)}</p><div class="detail-title">${appIcon(app, prefix)}<h1>${escapeHtml(app.name)}</h1>${appStatus(app)}</div><p class="detail-summary">${escapeHtml(app.summary)}</p>${app.maturityNote ? `<p class="maturity-note">${escapeHtml(app.maturityNote)}</p>` : ''}</header>
+    <header class="detail-heading"><p class="category-label">${escapeHtml(app.category)}</p><div class="detail-title">${appIcon(app, prefix)}<h1>${escapeHtml(app.name)}</h1>${appStatus(app)}</div>${appOrigin(app.origin, { link: true })}<p class="detail-summary">${escapeHtml(app.summary)}</p>${app.maturityNote ? `<p class="maturity-note">${escapeHtml(app.maturityNote)}</p>` : ''}</header>
     <div class="detail-layout">
       <aside class="detail-facts"><dl><dt>Platforms</dt><dd>${platformIcons(app, prefix)}${app.platformsInferred ? '<small>Inferred from build files.</small>' : ''}</dd>${app.tags.length ? `<dt>Topics</dt><dd>${app.tags.map(escapeHtml).join(', ')}</dd>` : ''}</dl><nav class="app-links" aria-label="${escapeHtml(app.name)} links">${links}</nav></aside>
       <div class="detail-body"><section class="description" aria-label="About ${escapeHtml(app.name)}">${description}</section>${app.features.length ? `<section class="features"><h2>What it does</h2><ul>${app.features.map((feature) => `<li>${escapeHtml(feature)}</li>`).join('')}</ul></section>` : ''}${gallery ? `<section class="gallery" aria-label="App images">${gallery}</section>` : ''}</div>
