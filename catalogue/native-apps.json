@@ -223,13 +223,13 @@
       "id": "monkeys-paw", "name": "Monkey's Paw",
       "status": "visible",
       "maturity": "polished",
-      "maturityNote": "Author assessment. Available from source, with prompt search, placeholders and sync.",
+      "maturityNote": "Author assessment. Release builds are available for macOS, Linux and Android.",
       "summary": "Pick a Markdown prompt, fill its placeholders and deliver the result into the field you are typing in.",
       "description": "A hotkey picker pastes into the current field on macOS and Linux; Android offers a picker keyboard and Copy entry points. Prompts are plain Markdown files. An optional Assistant writes and reviews prompts, and a self-hosted server syncs libraries between devices.",
       "category": "Productivity", "platforms": ["macos", "linux", "android"], "tags": ["prompts", "Markdown", "LLM", "keyboard", "sync"],
       "icon": { "src": "assets/monkeys-paw-icon.png", "alt": "Monkey's Paw icon" },
       "screenshots": [{ "src": "assets/monkeys-paw.png", "alt": "Monkey's Paw prompt picker with a prompt list and Wish Card preview" }],
-      "links": { "source": "https://github.com/L-K-M/MonkeysPaw" }
+      "links": { "source": "https://github.com/L-K-M/MonkeysPaw", "download": "https://github.com/L-K-M/MonkeysPaw/releases/latest" }
     },
     {
       "id": "neutrodyne", "name": "Neutrodyne",
