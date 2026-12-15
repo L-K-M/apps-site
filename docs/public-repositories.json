@@ -64,14 +64,11 @@
     { "name": "Pict", "apps": ["pict"] },
     { "name": "Planchette", "apps": ["planchette"], "sourceRepository": "Hauntware", "sourcePath": "planchette" },
     { "name": "Poltergeist", "apps": ["poltergeist"], "sourceRepository": "Hauntware", "sourcePath": "poltergeist" },
-    { "name": "Quadricochet", "apps": ["quadricochet"] },
     { "name": "Raycast-ExpandUrl", "apps": ["expand-url"] },
     { "name": "RelayBar", "apps": ["relaybar-scion"] },
     { "name": "Rememoru", "apps": ["rememoru"] },
     { "name": "RepoMen", "apps": ["repomen"] },
     { "name": "Rigi", "excluded": "Reusable native Mac UI framework; its gallery demonstrates components rather than a standalone app." },
-    { "name": "Roadstorm", "apps": ["roadstorm"] },
-    { "name": "RRSR", "apps": ["rrsr"] },
     { "name": "rssspy", "apps": ["rssspy"] },
     { "name": "RunningMan", "apps": ["runningman"] },
     { "name": "Scadretto", "apps": ["scadretto"] },
@@ -106,5 +103,5 @@
     { "name": "ZenBackupManager", "apps": ["zen-backup-manager"] }
   ],
   "standaloneApps": ["bookfeed", "dwindle", "leaflit", "mirio", "qrat"],
-  "excludedPrivateApps": []
+  "excludedPrivateApps": ["quadricochet", "roadstorm", "rrsr"]
 }

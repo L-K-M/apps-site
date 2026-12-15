@@ -69,8 +69,7 @@ exact source revisions, sample content and file hashes. Attribution is in
 | klabautermann.png, poltergeist.png | Upstream container panel test and comparison of invented text files |
 | scadretto.png, glims.png | Native document windows opened with the bundled Mounting Plate example and an invented Evening Lake image |
 | logbop.png, spotlight-be-gone.png, uninstall.png | Actual Mac app views with an invented file log, simulated CPU readings and a sample app inventory |
-| rrsr.png, roadstorm.png | Own game viewports via the public Godot capture harnesses and computer drivers |
-| quadricochet.png, megacars.png, graphire-tablet.png | Upstream practice mode, split-screen play and Mouse settings screenshots |
+| megacars.png, graphire-tablet.png | Upstream split-screen play and Mouse settings screenshots |
 
 The audit compared retained upstream files where available and checked the source
 revisions of earlier captures. Older synthetic views with subsequent UI changes,
