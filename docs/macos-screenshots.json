@@ -358,24 +358,6 @@
       "syntheticData": "The upstream gameplay screenshot shows split-screen cars, lap and damage counters, no chats or player account identifiers.",
       "kind": "public-demo"
     },
-    "assets/roadstorm.png": {
-      "sha256": "b162979c3c3ebfde7270c55043ccbb98ba2585318f5ae723fcc3ba0e5090ad65",
-      "source": "Roadstorm@52b711ef68cb3151d40b85fb0f5d6b25e0fc1ff4 tools/race_world_lab/render_smoke.gd with Godot 4.7.2.",
-      "syntheticData": "Game viewport of a built-in race with stock cars and computer opponents. No network match, personal player profile, desktop or user data.",
-      "kind": "synthetic-capture"
-    },
-    "assets/rrsr.png": {
-      "sha256": "a5b526883af3b0681f9ac145b1d7b2235bffcc1711a2e07a02346f7d704afac8",
-      "source": "RRSR@3453189780d5e4393a54dc3a0946922c4d5e1c4f tests/shot.tscn with Godot 4.7.2 (red_mesa, 4, 7 seconds).",
-      "syntheticData": "Game viewport from the project’s screenshot harness, with computer-driven cars on Red Mesa. No network match or personal profile.",
-      "kind": "synthetic-capture"
-    },
-    "assets/quadricochet.png": {
-      "sha256": "48093f7ea4df794b0a796a3de4a63404ed8963f049e45afddcbef2ea86c65418",
-      "source": "Quadricochet@b0287640040ac1ddad76e6b5c0862f284930f533 docs/validation/screenshots/android-emulator-practice-2026-12-05.png.",
-      "syntheticData": "Unchanged upstream Android emulator practice-mode capture. The pinball table and counters are visible with no device account, real player names or desktop.",
-      "kind": "verified-upstream-fixture"
-    },
     "assets/klabautermann.png": {
       "sha256": "3e0b83f1f4b619e735e6e8efde88ec8f3f3d8646745056a03103c6d9be8c1a88",
       "source": "Hauntware@a29e26bc19fe28169007ae9c4d4728b30477d03b klabautermann/app/klabautermann_app/test/goldens/containers_panel_desktop_light.png",

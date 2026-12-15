@@ -107,48 +107,6 @@
       "links": {"source": "https://github.com/L-K-M/LogBop", "docs": "https://github.com/L-K-M/LogBop/blob/main/README.md"}
     },
     {
-      "id": "quadricochet",
-      "name": "Quadricochet",
-      "status": "visible",
-      "maturity": "experimental",
-      "maturityNote": "Estimated: the browser greybox is playable, with ramps, multiball, final presentation and release validation still in progress.",
-      "summary": "Share one pinball table with up to four local players.",
-      "description": "Each player controls one corner of a shared 3D pinball table. Play alone in practice mode or compete with four players on the same screen. The project includes a browser build and an Android development wrapper.",
-      "category": "Games",
-      "platforms": ["web", "android"],
-      "tags": ["pinball", "local multiplayer"],
-      "screenshots": [{"src": "assets/quadricochet.png", "alt": "Quadricochet practice mode showing the four-corner pinball table on an Android emulator", "caption": "Development practice mode on an Android emulator."}],
-      "links": {"source": "https://github.com/L-K-M/Quadricochet", "docs": "https://github.com/L-K-M/Quadricochet/blob/main/README.md"}
-    },
-    {
-      "id": "rrsr",
-      "name": "RRSR: Radical Ramming Speed Racing",
-      "status": "visible",
-      "maturity": "experimental",
-      "maturityNote": "Author assessment. Quick races, seasons and local multiplayer are available in development builds. No public download is available.",
-      "summary": "Race and fight through a top-down season with up to four local players.",
-      "description": "Win prize money and unlock cars, then spend it on weapons and parts between races. Players share one screen, and computer drivers fill the field. Play from source with Godot 4.7.2.",
-      "category": "Games",
-      "platforms": ["macos", "linux", "windows", "android"],
-      "tags": ["racing", "local multiplayer", "Godot"],
-      "screenshots": [{"src": "assets/rrsr.png", "alt": "Four cars bunching up around a desert bend in Radical Ramming Speed Racing", "caption": "Development race with computer-controlled drivers."}],
-      "links": {"source": "https://github.com/L-K-M/RRSR", "docs": "https://github.com/L-K-M/RRSR/blob/main/README.md"}
-    },
-    {
-      "id": "roadstorm",
-      "name": "Roadstorm Racer!",
-      "status": "visible",
-      "maturity": "experimental",
-      "maturityNote": "Estimated: development builds support local play, with packaging and release verification still in progress.",
-      "summary": "Drift through colorful circuits in a 3D arcade racer with local split-screen.",
-      "description": "Practice a course, set ghost times, race computer opponents, or play with up to four local players. The project includes career cups and garage progression.",
-      "category": "Games",
-      "platforms": ["macos", "windows", "linux"],
-      "tags": ["racing", "split-screen", "Godot"],
-      "screenshots": [{"src": "assets/roadstorm.png", "alt": "Roadstorm Racer on the grid with cars, a minimap and low-poly scenery", "caption": "Development build at the starting grid."}],
-      "links": {"source": "https://github.com/L-K-M/Roadstorm", "docs": "https://github.com/L-K-M/Roadstorm/blob/main/docs/STATUS.md"}
-    },
-    {
       "id": "shutterweave",
       "name": "Shutterweave",
       "status": "visible",

@@ -16,8 +16,10 @@ apps and the planned Android camera Shutterweave. Graphire Tablet and Megacars
 are functional forks with their upstream provenance credited. WerkhofUI is a
 component library and is excluded. The Hauntware suite also gained
 Klabautermann, bringing it to four apps.
-The catalogue has 95 distinct apps: 90 from those repositories and the
-Bookfeed.io, Dwindle, Leaflit, Mirio and QRat standalone entries.
+Three game repositories have since become private. The inventory now covers
+99 repositories. The catalogue has 92 distinct apps, including 87 from those
+repositories and five standalone entries (Bookfeed.io, Dwindle, Leaflit,
+Mirio and QRat).
 
 [`public-repositories.json`](public-repositories.json) records every repository's
 app ids or exclusion reason. CI checks that all mapped metadata entries exist, no duplicates

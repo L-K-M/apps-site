@@ -8,8 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { collectApps, loadConfig } from '../src/catalogue.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
-const AUDITED_REPOSITORY_COUNT = 102;
-const CATALOGUE_APP_COUNT = 95;
+const INVENTORY_REPOSITORY_COUNT = 99;
+const CATALOGUE_APP_COUNT = 92;
 const HAUNTWARE_APP_IDS = ['klabautermann', 'planchette', 'poltergeist', 'seance'];
 const HAUNTWARE_SOURCE = 'https://github.com/L-K-M/Hauntware';
 const HAUNTWARE_DOWNLOAD = `${HAUNTWARE_SOURCE}/releases/latest`;
@@ -23,7 +23,7 @@ test('the public repository audit accounts for every catalogue entry and exclude
   const apps = await collectApps({ ...config, repositoryRoots: [] });
   const byId = new Map(apps.map((app) => [app.id, app]));
   const names = new Set(inventory.repositories.map((repo) => repo.name));
-  assert.equal(names.size, AUDITED_REPOSITORY_COUNT);
+  assert.equal(names.size, INVENTORY_REPOSITORY_COUNT);
   assert.equal(inventory.repositories.length, names.size);
   assert.equal(apps.length, CATALOGUE_APP_COUNT);
   const accounted = new Set(inventory.standaloneApps);

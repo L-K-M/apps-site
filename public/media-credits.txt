@@ -224,7 +224,6 @@ Scadretto (native editor with its mounting-plate fixture): https://github.com/L-
 LogBop: https://github.com/L-K-M/LogBop/tree/25e13fb688c58adacc685dc611242518428e2e0b
 Spotlight Be Gone: https://github.com/L-K-M/Spotlight-Be-Gone/tree/ddb0b8ab11614457bda1a7410d6d21407c341dbb
 Uninstall: https://github.com/L-K-M/Uninstall/tree/9a4d855ceb4c3b84ccb9ed852081e0a4b1460719
-RRSR (game viewport, artwork generated with Codex): https://github.com/L-K-M/RRSR/tree/3453189780d5e4393a54dc3a0946922c4d5e1c4f
 These projects use the Unlicense for their own source and content. Pageworn’s
 bundled Spectral typeface is licensed under the SIL Open Font License 1.1.
 
@@ -242,15 +241,6 @@ Glims (native document window displaying an original sample image):
 https://github.com/L-K-M/Glims/tree/c825bb26666b981ee122645359b5061b38a1d4ca
 Glims source is GPL-3.0-or-later, with Rigi chrome under the Unlicense.
 No Glims or GIMP source or binaries are distributed with this screenshot.
-
-Roadstorm Racer! (game viewport, original art including AI-assisted content):
-https://github.com/L-K-M/Roadstorm/blob/52b711ef68cb3151d40b85fb0f5d6b25e0fc1ff4/licenses/README.md
-Original art CC0-1.0, source Unlicense. Godot engine is not redistributed.
-
-Quadricochet (Android emulator practice screenshot):
-https://github.com/L-K-M/Quadricochet/blob/b0287640040ac1ddad76e6b5c0862f284930f533/docs/validation/screenshots/android-emulator-practice-2026-12-05.png
-L-K-M source and game data are under the Unlicense. Original project game
-art and runtime dependencies retain their respective upstream terms.
 
 Graphire Tablet (Mouse settings): Walter Tengler and L-K-M contributors.
 https://github.com/L-K-M/graphire-tablet/blob/a55ba0f18ff8b6b95bd23f1ec8436233ef7c2ac9/screenshots/settings.png
