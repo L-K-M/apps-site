@@ -140,7 +140,7 @@ function renderHome(config, apps) {
     <div class="ornament" aria-hidden="true"><span></span></div>
   </header>
   <main id="main" class="directory-main" aria-label="App directory">
-    <form class="filters" role="search" data-enhanced hidden>
+    <form class="filters wh-controls" role="search" data-enhanced hidden>
       <input type="search" name="q" aria-label="Search apps" placeholder="Search apps" autocomplete="off">
       <select name="category" aria-label="Category">${options(categories.map((category) => [category, category]), 'All categories')}</select>
       <select name="platform" aria-label="Platform">${options(platforms, 'All platforms')}</select>
