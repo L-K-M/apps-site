@@ -8,13 +8,28 @@ import { fileURLToPath } from 'node:url';
 import { collectApps, loadConfig } from '../src/catalogue.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
-const INVENTORY_REPOSITORY_COUNT = 99;
-const CATALOGUE_APP_COUNT = 92;
+const INVENTORY_REPOSITORY_COUNT = 105;
+const CATALOGUE_APP_COUNT = 99;
 const HAUNTWARE_APP_IDS = ['klabautermann', 'planchette', 'poltergeist', 'seance'];
 const HAUNTWARE_SOURCE = 'https://github.com/L-K-M/Hauntware';
 const HAUNTWARE_DOWNLOAD = `${HAUNTWARE_SOURCE}/releases/latest`;
 const ARCHIVED_STANDALONE_REPOSITORIES = /github\.com\/L-K-M\/(?:Seance|Poltergeist|Planchette)(?:[/?#]|$)/;
 const MATURITY_LEVELS = new Set(['experimental', 'usable', 'polished']);
+
+test('public additions stay visible and transferred games stay out of the Cabinet', async () => {
+  const config = await loadConfig(join(ROOT, 'site.json'));
+  const apps = await collectApps({ ...config, repositoryRoots: [] });
+  const byId = new Map(apps.map((app) => [app.id, app]));
+  for (const id of ['bellelangue', 'belleprose', 'festplattenwerkstatt', 'inlane',
+    'plooperator', 'project-coriolis', 'satztatze', 'soorsi']) {
+    assert.equal(byId.get(id)?.status, 'visible', id);
+  }
+  assert.equal(byId.has('tiltburst'), false);
+  assert.equal(byId.get('project-coriolis').links.website, 'https://kylon.space/');
+  assert.ok(!byId.get('project-coriolis').links.source);
+  assert.ok(byId.get('amberfader').platforms.includes('macos'));
+  assert.ok(byId.get('vervellum').links.download);
+});
 
 test('the public repository audit accounts for every catalogue entry and excluded repo', async () => {
   const inventory = JSON.parse(await readFile(join(ROOT, 'docs/public-repositories.json'), 'utf8'));
@@ -50,7 +65,7 @@ test('the public repository audit accounts for every catalogue entry and exclude
 
   assert.deepEqual([...accounted].sort(), [...byId.keys()].sort());
   for (const id of inventory.excludedPrivateApps) assert.equal(byId.has(id), false);
-  for (const id of ['bookfeed', 'dwindle', 'leaflit', 'qrat']) assert.equal(byId.get(id).links.source, undefined);
+  for (const id of ['bookfeed', 'dwindle', 'leaflit', 'project-coriolis', 'qrat']) assert.equal(byId.get(id).links.source, undefined);
   assert.equal(byId.get('bookfeed').links.website, 'https://bookfeed.io/');
   assert.equal(byId.get('leaflit').links.website, 'https://leafl.it/');
 });
@@ -86,7 +101,7 @@ test('the 2026-11-21 additions publish evidenced platforms and source links', as
   const apps = await collectApps({ ...config, repositoryRoots: [] });
   const byId = new Map(apps.map((app) => [app.id, app]));
   const additions = [
-    ['pageworn', 'Pageworn', ['android']],
+    ['pageworn', 'Pageworn', ['android', 'ios']],
     ['scadretto', 'Scadretto', ['macos']],
   ];
   for (const [id, repository, platforms] of additions) {

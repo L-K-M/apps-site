@@ -8,11 +8,11 @@
       "maturity": "usable",
       "maturityNote": "Author assessment. The browser playback adapter is still being verified against its supported sites.",
       "name": "Amberfader",
-      "summary": "A compact desktop remote for YouTube Music playing in Firefox.",
-      "description": "Firefox handles playback. Amberfader provides a separate desktop control panel, connected through Native Messaging. It supports Firefox installed as a system package or Flatpak.",
+      "summary": "Control YouTube Music from a compact player on Linux or an Apple silicon Mac.",
+      "description": "Search for songs, like a track and control playback without keeping a browser window open. The player has its own embedded browser and a choice of faces.",
       "category": "Music",
-      "platforms": ["linux"],
-      "tags": ["YouTube Music", "Firefox"],
+      "platforms": ["linux", "macos"],
+      "tags": ["YouTube Music", "player"],
       "screenshots": [{ "src": "assets/amberfader.png", "alt": "Amberfader player with the Amber Classic face playing a track" }],
       "links": { "source": "https://github.com/L-K-M/Amberfader", "download": "https://github.com/L-K-M/Amberfader/releases/latest" }
     },
@@ -131,7 +131,7 @@
       "platforms": ["macos", "linux"],
       "tags": ["research", "hotkey"],
       "screenshots": [{ "src": "assets/vervellum.png", "alt": "Vervellum research panel showing a question and response" }],
-      "links": { "source": "https://github.com/L-K-M/Vervellum" }
+      "links": {"source": "https://github.com/L-K-M/Vervellum", "download": "https://github.com/L-K-M/Vervellum/releases/latest"}
     },
     {
       "id": "wrapybara",

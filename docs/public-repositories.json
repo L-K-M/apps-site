@@ -1,6 +1,6 @@
 {
   "account": "L-K-M",
-  "audited": "2026-12-05",
+  "audited": "2026-12-27",
   "repositories": [
     { "name": "Alan", "apps": ["alan"] },
     { "name": "Amberfader", "apps": ["amberfader"] },
@@ -8,6 +8,8 @@
     { "name": "Asterinked", "apps": ["asterinked"] },
     { "name": "Baegun", "apps": ["baegun"] },
     { "name": "BangniDraw", "apps": ["bangnidraw"] },
+    { "name": "Bellelangue", "apps": ["bellelangue"] },
+    { "name": "Belleprose", "apps": ["belleprose"] },
     { "name": "Blipbird", "apps": ["blipbird"] },
     { "name": "BootCaptain", "apps": ["bootcaptain"] },
     { "name": "Charms", "apps": ["charms"] },
@@ -21,6 +23,7 @@
     { "name": "DockVac", "apps": ["dockvac"] },
     { "name": "Earnest", "apps": ["earnest"] },
     { "name": "Eko", "apps": ["eko"] },
+    { "name": "Festplattenwerkstatt", "apps": ["festplattenwerkstatt"] },
     { "name": "Finsical", "apps": ["finsical"] },
     { "name": "Foldover", "apps": ["foldover"] },
     { "name": "FunKey-OS-Starling", "apps": ["starling"] },
@@ -35,6 +38,7 @@
     { "name": "ia-get", "apps": ["ia-get"] },
     { "name": "ia-get-docker", "apps": ["ia-get-docker"] },
     { "name": "ImageContentDetector", "apps": ["image-content-detector"] },
+    { "name": "Inlane", "apps": ["inlane"] },
     { "name": "intellibar-custom-models", "excluded": "Configuration files for another app, not a standalone application." },
     { "name": "Invoque", "apps": ["invoque"] },
     { "name": "Jetty", "apps": ["jetty"] },
@@ -63,6 +67,7 @@
     { "name": "Pararena2", "apps": ["pararena2"] },
     { "name": "Pict", "apps": ["pict"] },
     { "name": "Planchette", "apps": ["planchette"], "sourceRepository": "Hauntware", "sourcePath": "planchette" },
+    { "name": "Plooperator", "apps": ["plooperator"] },
     { "name": "Poltergeist", "apps": ["poltergeist"], "sourceRepository": "Hauntware", "sourcePath": "poltergeist" },
     { "name": "Raycast-ExpandUrl", "apps": ["expand-url"] },
     { "name": "RelayBar", "apps": ["relaybar-scion"] },
@@ -71,6 +76,7 @@
     { "name": "Rigi", "excluded": "Reusable native Mac UI framework; its gallery demonstrates components rather than a standalone app." },
     { "name": "rssspy", "apps": ["rssspy"] },
     { "name": "RunningMan", "apps": ["runningman"] },
+    { "name": "SatzTatze", "apps": ["satztatze"] },
     { "name": "Scadretto", "apps": ["scadretto"] },
     { "name": "scratch", "apps": ["scratch"] },
     { "name": "Seance", "apps": ["seance"], "sourceRepository": "Hauntware", "sourcePath": "seance" },
@@ -82,12 +88,12 @@
     { "name": "Shutterweave", "apps": ["shutterweave"] },
     { "name": "Sion", "apps": ["sion"] },
     { "name": "skip-that-noise", "apps": ["skip-that-noise"] },
+    { "name": "Soorsi", "apps": ["soorsi"] },
     { "name": "Sortomat", "apps": ["sortomat"] },
     { "name": "Spotlight-Be-Gone", "apps": ["spotlight-be-gone"] },
     { "name": "Spots", "apps": ["spots"] },
     { "name": "Sweetbriar", "apps": ["sweetbriar"] },
     { "name": "system7-ui", "excluded": "Reusable Svelte/Tauri component library." },
-    { "name": "Tiltburst", "apps": ["tiltburst"] },
     { "name": "Toolchord", "apps": ["toolchord"] },
     { "name": "TopDrawer", "apps": ["topdrawer"] },
     { "name": "Uninstall", "apps": ["uninstall"] },
@@ -102,6 +108,6 @@
     { "name": "Zap", "apps": ["zap"] },
     { "name": "ZenBackupManager", "apps": ["zen-backup-manager"] }
   ],
-  "standaloneApps": ["bookfeed", "dwindle", "leaflit", "mirio", "qrat"],
-  "excludedPrivateApps": ["quadricochet", "roadstorm", "rrsr"]
+  "standaloneApps": ["bookfeed", "dwindle", "leaflit", "mirio", "project-coriolis", "qrat"],
+  "excludedPrivateApps": ["quadricochet", "roadstorm", "rrsr", "tiltburst"]
 }

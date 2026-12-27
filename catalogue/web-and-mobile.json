@@ -58,10 +58,10 @@
       "maturityNote": "Estimated: photo warping has maintained desktop/mobile builds, interaction documentation and recovery workflows.",
       "name": "Meltorama 2000",
       "origin": { "type": "rebuild", "name": "Kai's Power GOO" },
-      "summary": "A photo-warping app for macOS and Android.",
+      "summary": "Warp photos on Android, iPhone or Mac.",
       "description": "Warp photos in an app inspired by Kai's Power GOO.",
       "category": "Creative tools",
-      "platforms": ["macos", "android"],
+      "platforms": ["macos", "android", "ios"],
       "tags": ["photos", "image editing"],
       "screenshots": [{ "src": "assets/meltorama.jpeg", "alt": "Meltorama warping a portrait photo with the brush tool" }],
       "links": { "source": "https://github.com/L-K-M/Meltorama2000", "download": "https://github.com/L-K-M/Meltorama2000/releases/latest" }
