@@ -117,7 +117,7 @@
       "category": "Developer tools", "platforms": ["macos"], "tags": ["Docker", "disk usage", "cleanup"],
       "icon": { "src": "assets/dockvac-icon.png", "alt": "DockVac icon" },
       "screenshots": [{ "src": "assets/dockvac.png", "alt": "DockVac treemap of Docker disk usage" }],
-      "links": { "source": "https://github.com/L-K-M/DockVac" }
+      "links": { "source": "https://github.com/L-K-M/DockVac", "download": "https://github.com/L-K-M/DockVac/releases/latest" }
     },
     {
       "id": "eko", "name": "Eko",
