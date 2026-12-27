@@ -35,7 +35,7 @@
       "description": "A single Pebble app with maze chase, snake, asteroids, falling blocks, breakout and other arcade games. Targets Pebble Time 2 and other modern colour and monochrome Pebbles.",
       "category": "Games", "platforms": ["pebble"], "tags": ["arcade", "watch"],
       "screenshots": [{ "src": "assets/game-and-pebble.png", "alt": "Game & Pebble screen previews", "caption": "Illustrative previews of the game screens." }],
-      "links": { "source": "https://github.com/L-K-M/Game-and-Pebble" }
+      "links": { "source": "https://github.com/L-K-M/Game-and-Pebble", "download": "https://github.com/L-K-M/Game-and-Pebble/releases/latest" }
     },
     {
       "id": "hoarder", "name": "Hoarder (mirror)",
