@@ -121,7 +121,6 @@ The entry captions it as a concept illustration.
 | sion.png | `Sion@8816738` | Generated Mermaid creative-workflow document in the real editor |
 | sortomat.png | `Sortomat@02d66be` | Three invented file plans and sample rules; automation disabled |
 | sweetbriar.png | `Sweetbriar@b1be23d` | Production archive list with an inert bridge and eight invented messages |
-| tiltburst.png | `Tiltburst@aebd31e` | Source renderer preview of committed Neon Drift vector art; fixed sample lighting, temporary Metal loader/upload adapters; game in development |
 | topdrawer.png | `TopDrawer@dd27e91` | Built-in synthetic Apps drawer preview and isolated factory defaults |
 | vaultsquire.png | `VaultSquire@be17a0c` | Four example-domain login projections; no providers or credentials |
 | wrapybara.png | `Wrapybara@8dca132` | New-wrap form seeded with Example Notes and example.com; no web session |
@@ -148,14 +147,8 @@ python3 scripts/screenshots/privacy/capture-llimit.py
 ```
 
 The native runner also accepts `bootcaptain`, `coreography`, `jetty` and
-`topdrawer`. The privacy runner also accepts `pict` and `zap`. The Séance,
-Obtainintosh and Tiltburst harnesses carry their additional setup in their
-script comments. The Tiltburst image is a source renderer preview, not a gameplay capture. Its
-standalone harness executes the committed ArtRenderer and MSL shaders. A temporary
-SdfBatch copy adapts Metal shader selection, CPU/shader instance serialization and
-GPU transfer ordering; the authored table art and shaders are unchanged. The
-original source repository stays pristine. The capture was rerun with assertions
-enabled. Review every regenerated image before changing its audit hash.
+`topdrawer`. The privacy runner also accepts `pict` and `zap`. The Séance and Obtainintosh
+harnesses carry their additional setup in their script comments. Review every regenerated image before changing its audit hash.
 
 ## Retained upstream snapshots and icons
 
@@ -252,3 +245,10 @@ app pixels were not edited. These existing captures are retained.
 | planchette.png | `Hauntware@814e102` | Flutter widget test of the app root; sample Compose file |
 | qrat.png | https://qrat.love | Live site in Chromium after Surprise me, page margins cropped |
 | spots.png | `Spots@1f62b6c` | Home screen rendered by Robolectric; demo drive switched on, cue colour set darker |
+
+## December 27 additions
+
+See the source revisions, capture methods and reviewed hashes in
+`docs/macos-screenshots.json` for all eight new images. The seven public
+projects use the Unlicense. The Project Coriolis title screen comes from
+L-K-M’s public web build. The game retains its own copyright.

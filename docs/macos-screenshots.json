@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-05",
+  "reviewed": "2026-12-27",
   "scope": "Every screenshot referenced by a published central-catalogue app with the macos platform, plus selected provenance-only records for other media. Hidden entries are excluded. Some cross-platform apps show their existing Linux or Android interface, as documented in captions or provenance.",
   "reviewMethod": "Review visible pixels and source fixture/capture evidence. New captures use invented data or empty isolated defaults; retained game, generated-artwork and public-demo images are identified separately. Public-demo provenance is described without claiming a reproduced synthetic fixture. SHA-256 binds the review to these exact image bytes; it is not an automated personal-data detector.",
   "screenshots": {
@@ -268,12 +268,6 @@
       "syntheticData": "Actual production AppKitPrototypeList/MessageRowPresentation with an inert in-memory bridge and eight wholly invented messages at fixed dates. This image shows the message list only; no mail archive or Rust core opens.",
       "kind": "synthetic-capture"
     },
-    "assets/tiltburst.png": {
-      "sha256": "45ee4ef1f2f6b1138f67a402481a5549cd6bb10d7b3504c94f3f92613c3c62bb",
-      "source": "Tiltburst@aebd31eeed0b363e7b11abac1eb63754d04a02e8; scripts/screenshots/privacy/capture-tiltburst.py and tiltburst.cpp",
-      "syntheticData": "Source-renderer preview of committed Neon Drift vector art using original ArtRenderer and MSL shaders with a fixed synthetic light state. A standalone offscreen harness adapts a temporary SdfBatch copy for Metal shader selection, CPU-to-shader upload ABI and transfer ordering. No gameplay, scores, personal data or app settings. Original source and image pixels are unedited; caption identifies the unfinished source renderer preview.",
-      "kind": "synthetic-capture"
-    },
     "assets/topdrawer.png": {
       "sha256": "f3271582b9a882c98eb4939678df8c22d383c7b10dfe585377173f4d86ae7a2e",
       "source": "TopDrawer@dd27e91b929f2b26f54fb49a245ac53a3981a4bb; scripts/screenshots/native-capture.py topdrawer",
@@ -362,6 +356,60 @@
       "sha256": "3e0b83f1f4b619e735e6e8efde88ec8f3f3d8646745056a03103c6d9be8c1a88",
       "source": "Hauntware@a29e26bc19fe28169007ae9c4d4728b30477d03b klabautermann/app/klabautermann_app/test/goldens/containers_panel_desktop_light.png",
       "syntheticData": "Desktop container panel golden from containers_panel_test.dart with invented Docker stacks, status and metrics. No server session, credentials or local desktop pixels.",
+      "kind": "verified-upstream-fixture"
+    },
+    "assets/bellelangue.png": {
+      "sha256": "c22d20701287c3d279f901ab99fb05834fb951699d6020a1d9cf8e48d3f2468c",
+      "source": "Bellelangue@7293bdd docs/selection.png",
+      "syntheticData": "A French greeting selected in Notes with its English translation beside it. No private account, conversation or device data is visible.",
+      "kind": "public-demo"
+    },
+    "assets/belleprose.png": {
+      "sha256": "ff439cf1bcdf5d78ec0f251600009da9b798b83070a266473a7866fdb0f6d2be",
+      "source": "Belleprose@171f64c docs/review.png",
+      "syntheticData": "A grammar suggestion under a sample sentence in GNOME Text Editor. No private account, conversation or device data is visible.",
+      "kind": "public-demo"
+    },
+    "assets/festplattenwerkstatt.png": {
+      "sha256": "d9c8e2e3f4fcf3f95f3cfe81a9eaf71f61ceed7ec275938d34534c31c867a52e",
+      "source": "Festplattenwerkstatt@b7eaa24 Debug window with FPW_FIXTURE=fixtures/two-volume-asif.plist, captured alone.",
+      "syntheticData": "The partition map for a 50 GB sample disk image. No private account, conversation or device data is visible.",
+      "kind": "public-demo"
+    },
+    "assets/inlane.jpg": {
+      "sha256": "3e09829bdf91341f3b537c4f8c052d9d92dda67fb08570f9cd537c245e59442b",
+      "source": "Inlane@c448cc2 docs/wall.jpg. The upstream README identifies the patterns and play history as examples.",
+      "syntheticData": "Fish Tales selected among generated playfield patterns. No private account, conversation or device data is visible.",
+      "kind": "public-demo"
+    },
+    "assets/plooperator.png": {
+      "sha256": "5c42bd2dde3456d4f085f3103c48435a6aec38a5a5358ae19abfd386ab5215f7",
+      "source": "Plooperator@b38e9ec docs/screenshot.png",
+      "syntheticData": "Ploopy Adept button diagram with Drag Scroll selected. No private account, conversation or device data is visible.",
+      "kind": "public-demo"
+    },
+    "assets/project-coriolis.png": {
+      "sha256": "5f099d652113c809b663fce13182e5b07a581ff4fff3bf137e6cee27accdedff",
+      "source": "Public game at https://kylon.space/play/ captured in an isolated Chromium session on 2026-12-27. © L-K-M. Game title screen only.",
+      "syntheticData": "The Kylon ship beside Launch and Stage 01 on a star field. No private account, conversation or device data is visible.",
+      "kind": "public-demo"
+    },
+    "assets/satztatze.png": {
+      "sha256": "1e8f9ab9cd5e9dd9d81c913f4149253ca0995427b430f7bb8bd8340e66202238",
+      "source": "SatzTatze@8711ea3 docs/reader.png. Built-in example story.",
+      "syntheticData": "A German story about a fox with one sentence translated into Chinese. No private account, conversation or device data is visible.",
+      "kind": "public-demo"
+    },
+    "assets/soorsi.png": {
+      "sha256": "f76d7d0ac929e563d6e8b56b4f6ed6ae24dfef7c6cdf9a8ec9871d433d31537b",
+      "source": "Soorsi@92e1d18 docs/memphis.png. Keyboard preview.",
+      "syntheticData": "Memphis keyboard layout with Swiss place names in the suggestion strip. No private account, conversation or device data is visible.",
+      "kind": "public-demo"
+    },
+    "assets/amberfader.png": {
+      "sha256": "14a3b273f067a3a69e4c6c43a4d7efd2713dab3fdf785bfc46add01f1fa72e2c",
+      "source": "Amberfader@069b023. Existing offscreen PySide6 capture.",
+      "syntheticData": "Sample track Signal Lights and graphic album artwork.",
       "kind": "verified-upstream-fixture"
     }
   }

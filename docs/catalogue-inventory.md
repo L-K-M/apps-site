@@ -16,10 +16,12 @@ apps and the planned Android camera Shutterweave. Graphire Tablet and Megacars
 are functional forks with their upstream provenance credited. WerkhofUI is a
 component library and is excluded. The Hauntware suite also gained
 Klabautermann, bringing it to four apps.
-Three game repositories have since become private. The inventory now covers
-99 repositories. The catalogue has 92 distinct apps, including 87 from those
-repositories and five standalone entries (Bookfeed.io, Dwindle, Leaflit,
-Mirio and QRat).
+The 2026-12-27 audit covers 105 public repositories. It adds Bellelangue,
+Belleprose, Festplattenwerkstatt, Inlane, Plooperator, SatzTatze and Soorsi.
+Tiltburst has moved to a private repository and is excluded. Project Coriolis
+links only to its public game website. Of 99 apps, 93 come from the audited
+repositories and six are standalone. The 87 visible apps include experimental
+projects that appear when the maturity filter is set to All stages.
 
 [`public-repositories.json`](public-repositories.json) records every repository's
 app ids or exclusion reason. CI checks that all mapped metadata entries exist, no duplicates
@@ -41,7 +43,7 @@ of those publication choices.
 - Exclude component libraries, configuration bundles, CI integrations, the
   directory generator itself, and license-only placeholders.
 - Include apps with public websites even without a public source repo.
-  Bookfeed.io, Dwindle, Leaflit and QRat omit non-public GitHub source links.
+  Bookfeed.io, Dwindle, Leaflit, Project Coriolis and QRat omit non-public GitHub source links.
 - Retain author-stated maturity; otherwise provide a best-effort estimate marked
   `Estimated:` in `maturityNote`, using documented workflows and known limitations.
   A version number or published release alone does not establish maturity.
@@ -52,7 +54,7 @@ Some READMEs advertise a download before one is published. LogBop, Pageworn,
 Scadretto and Glims currently link to source and documentation. Earnest's
 v0.1.0 release has no downloadable assets. Charms, DeviceControlDoctor, Foldover,
 Murten Utilities, Spotlight Be Gone, Toolchord and Uninstall have public Mac
-downloads. Pageworn requires Android 12 or later. Scadretto now has a native
+downloads. Pageworn requires Android 12 or iOS 18 or later. Scadretto now has a native
 editor with a live model preview and a bundled mounting-plate example.
 
 The directory hides experimental apps by default. Its Maturity filter can show

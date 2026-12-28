@@ -7,9 +7,9 @@
       "status": "visible",
       "maturity": "usable",
       "maturityNote": "Estimated: games, move feedback, hints and reviews are implemented and an APK is published; the interface and opponent strength are still changing.",
-      "summary": "Learn chess on Android against opponents that explain their plans after each of your moves.",
+      "summary": "Learn chess against opponents that explain their plans after each move.",
       "description": "Play untimed games against three opponents. Each records its plan before you reply, then tells you whether your move stopped, delayed or allowed it, with Show me why to replay the evidence. Hints come in three steps, and a short review follows each game. Stockfish runs offline inside the app. Requires Android 10 or later.",
-      "category": "Games", "platforms": ["android"], "tags": ["chess", "teaching", "Stockfish", "offline"],
+      "category": "Games", "platforms": ["android", "ios"], "tags": ["chess", "teaching", "Stockfish", "offline"],
       "icon": { "src": "assets/chess-and-cocoa-icon.png", "alt": "Chess & Cocoa icon" },
       "screenshots": [{ "src": "assets/chess-and-cocoa.png", "alt": "Chess & Cocoa game in which the opponent warns that the move Qxf6 leaves White's queen undefended, with a Show me why button" }],
       "links": { "source": "https://github.com/L-K-M/ChessAndCocoa", "download": "https://github.com/L-K-M/ChessAndCocoa/releases/latest" }
@@ -35,7 +35,7 @@
       "description": "A single Pebble app with maze chase, snake, asteroids, falling blocks, breakout and other arcade games. Targets Pebble Time 2 and other modern colour and monochrome Pebbles.",
       "category": "Games", "platforms": ["pebble"], "tags": ["arcade", "watch"],
       "screenshots": [{ "src": "assets/game-and-pebble.png", "alt": "Game & Pebble screen previews", "caption": "Illustrative previews of the game screens." }],
-      "links": { "source": "https://github.com/L-K-M/Game-and-Pebble" }
+      "links": { "source": "https://github.com/L-K-M/Game-and-Pebble", "download": "https://github.com/L-K-M/Game-and-Pebble/releases/latest" }
     },
     {
       "id": "hoarder", "name": "Hoarder (mirror)",
@@ -225,16 +225,6 @@
       "category": "System tools", "maturity": "experimental", "maturityNote": "Latest builds compile in CI but have not been tested on hardware.",
       "platforms": ["rg-nano"], "tags": ["firmware", "handheld", "games", "fork"],
       "links": { "source": "https://github.com/L-K-M/FunKey-OS-Starling", "download": "https://github.com/L-K-M/FunKey-OS-Starling/releases/latest" }
-    },
-    {
-      "id": "tiltburst", "name": "Tiltburst",
-      "status": "visible",
-      "summary": "A digital pinball project for desktop computers and converted pinball cabinets.",
-      "description": "An in-progress pinball project with text-authored tables and planned local multiplayer. The current source tree is an early scaffold rather than a playable game.",
-      "category": "Games", "maturity": "experimental", "maturityNote": "Early scaffold; nothing playable yet.",
-      "platforms": ["macos", "windows", "linux"], "tags": ["pinball", "prototype"],
-      "screenshots": [{ "src": "assets/tiltburst.png", "alt": "Tiltburst's Neon Drift source renderer preview with neon arcs, wireforms and a horizon grid", "caption": "Source renderer preview; game in development." }],
-      "links": { "source": "https://github.com/L-K-M/Tiltburst" }
     },
     {
       "id": "whatsapp-backup", "name": "WhatsApp Backup",

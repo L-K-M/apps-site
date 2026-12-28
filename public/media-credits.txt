@@ -319,3 +319,8 @@ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <https://unlicense.org>
+
+Project Coriolis
+
+The title screen in project-coriolis.png comes from https://kylon.space/play/.
+Copyright L-K-M. All rights reserved.

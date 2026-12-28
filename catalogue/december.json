@@ -1,0 +1,232 @@
+{
+  "$schema": "../schema/app-directory.schema.json",
+  "schemaVersion": 1,
+  "apps": [
+    {
+      "id": "bellelangue",
+      "name": "Bellelangue",
+      "status": "visible",
+      "maturity": "usable",
+      "maturityNote": "Estimated: GNOME packages are available for multiple distributions.",
+      "summary": "Translate selected text or a rectangle of your GNOME desktop.",
+      "description": "Select a phrase or draw around text in an image. Read the translation beside the original, listen to it or copy it into another app.",
+      "category": "Productivity",
+      "platforms": [
+        "linux"
+      ],
+      "tags": [
+        "GNOME",
+        "translation",
+        "OCR"
+      ],
+      "screenshots": [
+        {
+          "src": "assets/bellelangue.png",
+          "alt": "A French greeting selected in Notes with its English translation beside it"
+        }
+      ],
+      "links": {
+        "source": "https://github.com/L-K-M/Bellelangue",
+        "download": "https://github.com/L-K-M/Bellelangue/releases/latest"
+      }
+    },
+    {
+      "id": "belleprose",
+      "name": "Belleprose",
+      "status": "visible",
+      "maturity": "usable",
+      "maturityNote": "Estimated: The app has packaged GNOME builds. Support depends on the text field.",
+      "summary": "Check spelling and English grammar as you type in GNOME.",
+      "description": "Click an underline to compare the original wording with a suggested correction. Read the explanation and decide whether to apply it.",
+      "category": "Productivity",
+      "platforms": [
+        "linux"
+      ],
+      "tags": [
+        "GNOME",
+        "spelling",
+        "grammar"
+      ],
+      "screenshots": [
+        {
+          "src": "assets/belleprose.png",
+          "alt": "A grammar suggestion under a sample sentence in GNOME Text Editor"
+        }
+      ],
+      "links": {
+        "source": "https://github.com/L-K-M/Belleprose",
+        "download": "https://github.com/L-K-M/Belleprose/releases/latest"
+      }
+    },
+    {
+      "id": "festplattenwerkstatt",
+      "name": "Festplattenwerkstatt",
+      "status": "visible",
+      "maturity": "experimental",
+      "maturityNote": "Estimated: Distribution and hardware qualification are in progress.",
+      "summary": "Explore disks, partitions and volumes on a Mac.",
+      "description": "Follow a disk map down to an individual partition, compare devices and inspect disk images. Image operations depend on the signing identity and macOS build.",
+      "category": "System tools",
+      "platforms": [
+        "macos"
+      ],
+      "tags": [
+        "disk",
+        "APFS",
+        "storage"
+      ],
+      "screenshots": [
+        {
+          "src": "assets/festplattenwerkstatt.png",
+          "alt": "The partition map for a 50 GB sample disk image"
+        }
+      ],
+      "links": {
+        "source": "https://github.com/L-K-M/Festplattenwerkstatt"
+      }
+    },
+    {
+      "id": "inlane",
+      "name": "Inlane",
+      "status": "visible",
+      "maturity": "experimental",
+      "maturityNote": "Estimated: The Windows launcher requires a configured cabinet and local tables.",
+      "summary": "Browse and launch virtual pinball tables with the flipper buttons.",
+      "description": "Find a table by title, maker or decade. If you have several versions, switch between them from one entry. Inlane reads your existing PinballX library and artwork.",
+      "category": "Games",
+      "platforms": [
+        "windows"
+      ],
+      "tags": [
+        "pinball",
+        "cabinet",
+        "PinballX"
+      ],
+      "screenshots": [
+        {
+          "src": "assets/inlane.jpg",
+          "alt": "Fish Tales selected among generated playfield patterns"
+        }
+      ],
+      "links": {
+        "source": "https://github.com/L-K-M/Inlane"
+      }
+    },
+    {
+      "id": "plooperator",
+      "name": "Plooperator",
+      "status": "visible",
+      "maturity": "usable",
+      "maturityNote": "Estimated: The Mac editor supports compatible Ploopy devices.",
+      "summary": "Assign buttons and gestures on a Ploopy trackball.",
+      "description": "Choose a button on the diagram and pick its action. Switch layers to give the same button a different job. Changes take effect on the trackball.",
+      "category": "Utilities",
+      "platforms": [
+        "macos"
+      ],
+      "tags": [
+        "trackball",
+        "Ploopy",
+        "mouse"
+      ],
+      "screenshots": [
+        {
+          "src": "assets/plooperator.png",
+          "alt": "Ploopy Adept button diagram with Drag Scroll selected"
+        }
+      ],
+      "links": {
+        "source": "https://github.com/L-K-M/Plooperator"
+      }
+    },
+    {
+      "id": "project-coriolis",
+      "name": "Project Coriolis",
+      "status": "visible",
+      "maturity": "usable",
+      "maturityNote": "Estimated: The browser game and four downloadable builds are available.",
+      "summary": "Steer through a tunnel and fire to the beat.",
+      "description": "Dodge enemies around the walls of a tube. Time your shots to the music for a stronger volley, or hold Space for automatic fire. Play in the browser or download a build.",
+      "category": "Games",
+      "platforms": [
+        "web",
+        "linux",
+        "macos",
+        "windows",
+        "android"
+      ],
+      "tags": [
+        "Kylon",
+        "arcade",
+        "rhythm"
+      ],
+      "screenshots": [
+        {
+          "src": "assets/project-coriolis.png",
+          "alt": "The Kylon ship beside Launch and Stage 01 on a star field"
+        }
+      ],
+      "links": {
+        "website": "https://kylon.space/"
+      }
+    },
+    {
+      "id": "satztatze",
+      "name": "SatzTatze",
+      "status": "visible",
+      "maturity": "usable",
+      "maturityNote": "Estimated: Reading and translation are implemented across several clients. OCR quality depends on the page.",
+      "summary": "Tap a sentence in an EPUB to read its translation.",
+      "description": "Open a book or try an illustrated story. Listen to a sentence, save it for practice or recognize text on a scanned page.",
+      "category": "Reading",
+      "platforms": [
+        "android",
+        "ios",
+        "macos",
+        "web"
+      ],
+      "tags": [
+        "EPUB",
+        "languages",
+        "translation",
+        "OCR"
+      ],
+      "screenshots": [
+        {
+          "src": "assets/satztatze.png",
+          "alt": "A German story about a fox with one sentence translated into Chinese"
+        }
+      ],
+      "links": {
+        "source": "https://github.com/L-K-M/SatzTatze"
+      }
+    },
+    {
+      "id": "soorsi",
+      "name": "Soorsi",
+      "status": "visible",
+      "maturity": "experimental",
+      "maturityNote": "Estimated: The Android keyboard is under active development and requires manual setup.",
+      "summary": "Type Swiss German, standard German and English on one offline keyboard.",
+      "description": "Use a Swiss QWERTZ layout with dedicated umlaut keys and a number row. Adjust the keyboard height and teach it your preferred spellings.",
+      "category": "Utilities",
+      "platforms": [
+        "android"
+      ],
+      "tags": [
+        "keyboard",
+        "Swiss German",
+        "QWERTZ"
+      ],
+      "screenshots": [
+        {
+          "src": "assets/soorsi.png",
+          "alt": "Memphis keyboard layout with Swiss place names in the suggestion strip"
+        }
+      ],
+      "links": {
+        "source": "https://github.com/L-K-M/Soorsi"
+      }
+    }
+  ]
+}

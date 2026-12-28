@@ -40,11 +40,11 @@
       "id": "bangnidraw", "name": "帮你Draw",
       "status": "visible",
       "maturity": "polished",
-      "platformMaturity": { "linux": "experimental", "macos": "experimental" },
+      "platformMaturity": {"linux": "experimental", "macos": "experimental", "ios": "experimental"},
       "maturityNote": "Author assessment. Android is polished. The macOS and Linux versions are experimental.",
       "summary": "Layered drawing and painting with pressure-sensitive pens and pigment colour mixing.",
-      "description": "Sketch with pencils and brushes, mix colours, smudge, fill, and work with layers. Built for Android and the S Pen, with desktop shells for macOS and Linux.",
-      "category": "Creative tools", "platforms": ["android", "macos", "linux"], "tags": ["BangniDraw", "drawing", "painting", "S Pen"],
+      "description": "Sketch with pressure-sensitive brushes, mix colours and work in layers. The Android app also has desktop and iOS versions.",
+      "category": "Creative tools", "platforms": ["android", "macos", "linux", "ios"], "tags": ["BangniDraw", "drawing", "painting", "S Pen"],
       "icon": { "src": "assets/bangnidraw-icon.png", "alt": "帮你Draw icon" },
       "screenshots": [{ "src": "assets/bangnidraw.png", "alt": "BangniDraw on an Android tablet showing a sample mountain and lake image, Layers panel and drawing tools", "caption": "Android with a sample tracing image." }],
       "links": { "source": "https://github.com/L-K-M/BangniDraw", "download": "https://github.com/L-K-M/BangniDraw/releases/latest" }
@@ -117,7 +117,7 @@
       "category": "Developer tools", "platforms": ["macos"], "tags": ["Docker", "disk usage", "cleanup"],
       "icon": { "src": "assets/dockvac-icon.png", "alt": "DockVac icon" },
       "screenshots": [{ "src": "assets/dockvac.png", "alt": "DockVac treemap of Docker disk usage" }],
-      "links": { "source": "https://github.com/L-K-M/DockVac" }
+      "links": { "source": "https://github.com/L-K-M/DockVac", "download": "https://github.com/L-K-M/DockVac/releases/latest" }
     },
     {
       "id": "eko", "name": "Eko",
