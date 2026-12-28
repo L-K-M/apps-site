@@ -104,7 +104,7 @@
       "platforms": ["macos"],
       "tags": ["logs", "developer tools", "search"],
       "screenshots": [{"src": "assets/logbop.png", "alt": "LogBop showing a sample local log with severity filters and colored entries", "caption": "Invented service log."}],
-      "links": {"source": "https://github.com/L-K-M/LogBop", "docs": "https://github.com/L-K-M/LogBop/blob/main/README.md"}
+      "links": {"source": "https://github.com/L-K-M/LogBop", "download": "https://github.com/L-K-M/LogBop/releases/latest", "docs": "https://github.com/L-K-M/LogBop/blob/main/README.md"}
     },
     {
       "id": "shutterweave",

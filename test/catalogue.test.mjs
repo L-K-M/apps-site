@@ -28,7 +28,9 @@ test('public additions stay visible and transferred games stay out of the Cabine
   assert.equal(byId.get('project-coriolis').links.website, 'https://kylon.space/');
   assert.ok(!byId.get('project-coriolis').links.source);
   assert.ok(byId.get('amberfader').platforms.includes('macos'));
-  assert.ok(byId.get('vervellum').links.download);
+  for (const name of ['Vervellum', 'LogBop', 'Rememoru']) {
+    assert.equal(byId.get(name.toLowerCase()).links.download, `https://github.com/L-K-M/${name}/releases/latest`);
+  }
 });
 
 test('the public repository audit accounts for every catalogue entry and excluded repo', async () => {

@@ -274,7 +274,7 @@
       "description": "Records window positions, desktops, fullscreen states and Split View pairs, then restores a layout on demand or at login. The menu-bar app also offers a command-line interface. Requires macOS 13 or later.",
       "category": "Utilities", "platforms": ["macos"], "tags": ["windows", "Spaces", "CLI"],
       "screenshots": [{ "src": "assets/rememoru.png", "alt": "Rememoru menu with layout save and restore commands and a sample saved-layout status", "caption": "A sample saved layout." }],
-      "links": { "source": "https://github.com/L-K-M/Rememoru" }
+      "links": { "source": "https://github.com/L-K-M/Rememoru", "download": "https://github.com/L-K-M/Rememoru/releases/latest" }
     },
     {
       "id": "repomen", "name": "RepoMen",
